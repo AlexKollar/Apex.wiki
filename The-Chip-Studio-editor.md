@@ -1,3 +1,5 @@
+# The Chip Studio editor
+
 ## The Chip Studio editor, button by button
 
 The editor is the writing desk inside Chip Studio — the place chip code gets written. It looks plain on purpose: everything it does is one click or one key away, and this page names each thing in the order you will meet it.
@@ -20,4 +22,4 @@ The editor is the writing desk inside Chip Studio — the place chip code gets w
 
 **Minimap, zoom, wrap.** The thin strip on the right is a tiny picture of the whole file — click it to jump. **Zoom** makes the letters bigger or smaller. **Wrap** folds long lines onto the screen instead of letting them run off the side.
 
-**Saving.** On a chip that already exists, the editor saves by itself while you work — watch the dot beside the file's name disappear. `Ctrl+S` saves right now. On a brand-new chip, **Forge chip** is the save.
+**Saving.** On a chip that already exists, the editor saves by itself while you work — watch the dot beside the file's name disappear. Ctrl+S saves right now. On a brand-new chip, Forge chip is the save.
