@@ -4,7 +4,13 @@ How Apex fits together, and how she starts.
 
 ## The shape of her — dashboard, bridge, model
 
-Apex is three pieces on your own machine. The **dashboard** is this page, served by the bridge at `http://localhost:8675`. The **bridge** (bridge.py, in the install folder) does the real work: it serves the dashboard, runs shell commands, manages chips and workflows, holds the sudo root shell, and carries your words to the model. The **model server** is navi.llamafile, running `./navi.llamafile --server --v2` plus the flags from her **hardware profile** on port 8080 — at install, the installer profiled this machine (CPU, RAM, GPU) and chose the context size, threads, batch size, and GPU layers to fit it, so her settings come from your hardware, not the developer's; Settings shows what was detected and what was chosen, and the full log is `hardware-profile.log`; the model answers to the id `navi`, which the bridge reads from the server itself (`/v1/models`) rather than guessing. Nothing leaves the machine on its own — the only network calls the bridge makes are to GitHub: when you open the chip or pack catalogs, check something for updates, or, once you have signed in and set it up, run a backup. The **GitHub — issues & backups** page in this wiki covers that whole side of her.
+Apex is three pieces on your own machine:
+
+- The **dashboard** is this page, served by the bridge at `http://localhost:8675`.
+- The **bridge** (bridge.py, in the install folder) does the real work: it serves the dashboard, runs shell commands, manages chips and workflows, holds the sudo root shell, and carries your words to the model.
+- The **model server** is navi.llamafile, running `./navi.llamafile --server --v2` plus the flags from her **hardware profile** on port 8080 — at install, the installer profiled this machine (CPU, RAM, GPU) and chose the context size, threads, batch size, and GPU layers to fit it, so her settings come from your hardware, not the developer's; Settings shows what was detected and what was chosen, and the full log is `hardware-profile.log`; the model answers to the id `navi`, which the bridge reads from the server itself (`/v1/models`) rather than guessing.
+
+Nothing leaves the machine on its own — the only network calls the bridge makes are to GitHub: when you open the chip or pack catalogs, check something for updates, or, once you have signed in and set it up, run a backup. The **GitHub — issues & backups** page in this wiki covers that whole side of her.
 
 Two small details ride the frame: under the **APEX** wordmark sits her **tagline** — “Powered by Navi”, one static line; and at the top of the status column, her **presence line** starts at “Navi is here.” and cycles every few minutes through what she's up to — listening to the network breathe, arguing with a CAPTCHA, haunting Rockport's west end.
 
