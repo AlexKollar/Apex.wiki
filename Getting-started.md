@@ -1,3 +1,5 @@
+# Getting started
+
 How Apex fits together, and how she starts.
 
 ## The shape of her — dashboard, bridge, model
