@@ -2,13 +2,35 @@
 
 ## Her persona — Soul and Memory
 
-Navi's personality is two documents in `config/`: `soul.md` (who she is) and `memory.md` (what she carries). The bridge builds her system prompt from them on every chat. Both are editable in Settings, along with what she calls you. Nothing overwrites them once they exist: updates, reinstalls, and even a `--fresh` install stash and restore them, along with her installed chips and the llamafile. Only a first install creates them fresh.
+Navi's personality is two documents in `config/`: `soul.md` (who she is) and `memory.md` (what she carries). The bridge builds her system prompt from them on every chat. Both are editable in Settings, along with what she calls you. Nothing overwrites them once they exist: updates, reinstalls, and even a --fresh install stash and restore them, along with her installed chips and the llamafile. Only a first install creates them fresh.
 
 ## Memory, the updater, and Settings
 
-**Memory** holds local memory entries and the known chats. **RAG** holds her knowledge packs (the section above). The **Updater** watches the release channel. **Settings** is organized into topic tabs, and every setting lives under exactly one: **Operator & Persona** (what she calls you, and the Soul and Memory editors), **Appearance** (the theme picker), **Voice** (her voice settings), **GitHub & Backup** (sign-in and the backup/import block), and **System** — the hardware profile (the detected profile, its override, and re-detect), plus installed commands. There is no backend switch: the app always talks Live to the real bridge and llamafile, and the llamafile's Running state in the status column is the live signal.
+**Memory** holds local memory entries and the known chats. **RAG** holds her knowledge packs (the section above). The **Updater** watches the release channel. **Settings** is organized into topic tabs, and every setting lives under exactly one:
 
-**Themes.** Settings' Appearance tab holds the theme picker: eleven palettes over the same colors the whole app is built from, so every screen — dropdowns and typing boxes included — changes together. **Nordic dark** comes first and is the default: the Nord family — Polar Night backgrounds in steps, pale Snow Storm words, and Frost-blue highlights with muted Aurora colors. In Nordic, each menu icon gets its own color from that palette — Chat is Frost blue, Voice Aurora purple, Chips Aurora yellow, and so on — the same color everywhere it appears, even in the collapsed rail, and her written answers dress the same way: Snow Storm words, Frost headings and links, and code sitting on the deepest Polar Night step. **Dark Liquid Glass** comes second: frosted dark glass — deep near-black blue panels you can half see through, with a cheap blur on the big surfaces only (the side menu, the status column, the bar you type in), so it stays smooth on modest graphics; where blur or see-through panels are unavailable it falls back gracefully to the same colors, solid. **Terminal** is green on black, the classic console. **Signature dark** is her original console, cyan on near-black. **Light** is the same console on pale slate. **High contrast** is pure black with white words and bright signals. **Nocturne Row** is a rain-slick Rockport night — blue-black streets with neon cyan and magenta signs. **Abyss** is the deep sea off her app icon — near-black and quiet, with one bioluminescent cyan, the anglerfish lure, as the only loud color. **Case File** is a light theme — warm paper, ink-black words, evidence-red string accents, and terminal blocks set like a typewriter. **Blood Moon** is crimson over black with gold thread for highlights. **Phosphor Amber** is amber on black, Terminal's warmer sibling. Pick one and it stays picked — the choice is saved in your config like the other settings, and a choice you already saved is always honored over the default.
+- **Operator & Persona** — what she calls you, and the Soul and Memory editors.
+- **Appearance** — the theme picker.
+- **Voice** — her voice settings.
+- **GitHub & Backup** — sign-in and the backup/import block.
+- **System** — the hardware profile (the detected profile, its override, and re-detect), plus installed commands.
+
+There is no backend switch: the app always talks Live to the real bridge and llamafile, and the llamafile's Running state in the status column is the live signal.
+
+**Themes.** Settings' Appearance tab holds the theme picker: eleven palettes over the same colors the whole app is built from, so every screen — dropdowns and typing boxes included — changes together:
+
+- **Nordic dark** comes first and is the default: the Nord family — Polar Night backgrounds in steps, pale Snow Storm words, and Frost-blue highlights with muted Aurora colors. In Nordic, each menu icon gets its own color from that palette — Chat is Frost blue, Voice Aurora purple, Chips Aurora yellow, and so on — the same color everywhere it appears, even in the collapsed rail, and her written answers dress the same way: Snow Storm words, Frost headings and links, and code sitting on the deepest Polar Night step.
+- **Dark Liquid Glass** comes second: frosted dark glass — deep near-black blue panels you can half see through, with a cheap blur on the big surfaces only (the side menu, the status column, the bar you type in), so it stays smooth on modest graphics; where blur or see-through panels are unavailable it falls back gracefully to the same colors, solid.
+- **Terminal** is green on black, the classic console.
+- **Signature dark** is her original console, cyan on near-black.
+- **Light** is the same console on pale slate.
+- **High contrast** is pure black with white words and bright signals.
+- **Nocturne Row** is a rain-slick Rockport night — blue-black streets with neon cyan and magenta signs.
+- **Abyss** is the deep sea off her app icon — near-black and quiet, with one bioluminescent cyan, the anglerfish lure, as the only loud color.
+- **Case File** is a light theme — warm paper, ink-black words, evidence-red string accents, and terminal blocks set like a typewriter.
+- **Blood Moon** is crimson over black with gold thread for highlights.
+- **Phosphor Amber** is amber on black, Terminal's warmer sibling.
+
+Pick one and it stays picked — the choice is saved in your config like the other settings, and a choice you already saved is always honored over the default.
 
 **Hardware profile.** Settings' System tab shows the profile the installer made of your machine: what it detected (the CPU and its core count, how much memory, the graphics chip — separate or built in, and its memory), and the settings it chose from that — threads, context size, batch size, and graphics layers. Her settings are picked from *your* machine at install, never copied from the developer's: a modest laptop gets the proven gentle numbers, a strong machine gets more room. Type your own numbers to override them, or press **Re-detect** to profile the machine again and return to the automatic choice. The installer writes what it found and why it chose it to `hardware-profile.log` in the install folder.
 
@@ -17,8 +39,6 @@ Navi's personality is two documents in `config/`: `soul.md` (who she is) and `me
 Settings' System tab also holds the **Local server** toggle. It is **off by default**: off, Apex answers only this machine. Turn it on and she also serves her page to your **local network** — the same Apex, in a phone or tablet browser. The choice is saved in `config/navi.config.json` with your other settings and kept across updates. Flipping the switch is the whole job: Apex **restarts her own bridge** so the choice takes effect — the row says **Restarting the bridge…** while it happens, then confirms the live state read from the bridge that actually answers: **On your network**, or **This machine only**. Turning it off is the same one flip in reverse. No relaunching the app yourself, no hunting for a process.
 
 If a restart ever fails, the row says so in plain words: it names the step that failed (the old bridge would not stop, the new bridge did not answer, or the answering bridge's bind does not match your choice), states the state that is **actually live** — the old bridge keeps serving its old setting, untouched, until a new one is confirmed — and offers the fallbacks: press **Restart bridge** to try again, or quit Apex fully and relaunch. A restart never leaves a half-state behind.
-
-The status column carries a **Local network access** section directly under the Llamafile block: an indicator and the same live state line, with a dropdown holding the network address and the access code, each as its own copy button, plus a link into this Settings tab. The access code is only ever shown to someone sitting at this machine — a phone asking the bridge as a network visitor never receives it.
 
 While the toggle is on, the row shows two things only someone sitting at this machine should see: the address to open on your phone — `http://<your machine's network address>:8675`, as a button that copies it — and your **access code**. A phone that visits is asked for the code once; its browser is remembered after that. The code never applies on this machine itself. Press **Regenerate** for a new code: every phone let in with the old one is shut out and will be asked again.
 
