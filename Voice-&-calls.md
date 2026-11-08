@@ -1,3 +1,5 @@
+# Voice & calls
+
 ## Her voice — calling Navi
 
 Navi can be **called**, not just typed at — and the whole loop is local, running on CPU on this machine, because a voice that phones home isn't hers. You speak; **faster-whisper** (OpenAI's Whisper on CTranslate2, int8) turns it into text; her model answers with her persona, her CLI access, and her chips intact; and **Kokoro** — an 82M-parameter voice model, Apache-2.0 — speaks the answer back, sentence by sentence as it arrives, so she starts talking before she's finished thinking. **Piper** is the lighter fallback engine. Nothing you say is recorded anywhere but this machine.
