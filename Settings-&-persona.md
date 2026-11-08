@@ -6,7 +6,7 @@ Navi's personality is two documents in `config/`: `soul.md` (who she is) and `me
 
 ## Memory, the updater, and Settings
 
-**Memory** holds local memory entries and the known chats. **RAG** holds her knowledge packs (the section above). The **Updater** watches the release channel. **Settings** is organized into topic tabs, and every setting lives under exactly one:
+**Memory** holds local memory entries and the known chats. **RAG** holds her knowledge packs (the section above). The **Vault** holds the shared desk of notes — hers and yours. The **Updater** watches the release channel. **Settings** is organized into topic tabs, and every setting lives under exactly one:
 
 - **Operator & Persona** — what she calls you, and the Soul and Memory editors.
 - **Appearance** — the theme picker.
@@ -34,9 +34,9 @@ Pick one and it stays picked — the choice is saved in your config like the oth
 
 **Hardware profile.** Settings' System tab shows the profile the installer made of your machine: what it detected (the CPU and its core count, how much memory, the graphics chip — separate or built in, and its memory), and the settings it chose from that — threads, context size, batch size, and graphics layers. Her settings are picked from *your* machine at install, never copied from the developer's: a modest laptop gets the proven gentle numbers, a strong machine gets more room. Type your own numbers to override them, or press **Re-detect** to profile the machine again and return to the automatic choice. The installer writes what it found and why it chose it to `hardware-profile.log` in the install folder.
 
-## Local server — Apex on your phone or tablet
+## Apex Node — Apex on your phone or tablet
 
-Settings' System tab also holds the **Local server** toggle. It is **off by default**: off, Apex answers only this machine. Turn it on and she also serves her page to your **local network** — the same Apex, in a phone or tablet browser. The choice is saved in `config/navi.config.json` with your other settings and kept across updates. Flipping the switch is the whole job: Apex **restarts her own bridge** so the choice takes effect — the row says **Restarting the bridge…** while it happens, then confirms the live state read from the bridge that actually answers: **On your network**, or **This machine only**. Turning it off is the same one flip in reverse. No relaunching the app yourself, no hunting for a process.
+The **DHD page** holds the **Apex Node** [local] controls, under the DHD options — Settings' System tab keeps only a pointer to them. Apex Node is **off by default**: off, Apex answers only this machine. Turn it on and she also serves her page to your **home network** — the same Apex, in a phone or tablet browser. The choice is saved in `config/navi.config.json` with your other settings and kept across updates. Flipping the switch is the whole job: Apex **restarts her own bridge** so the choice takes effect — the row says **Restarting the bridge…** while it happens, then confirms the live state read from the bridge that actually answers: **On your network**, or **This machine only**. Turning it off is the same one flip in reverse. No relaunching the app yourself, no hunting for a process.
 
 If a restart ever fails, the row says so in plain words: it names the step that failed (the old bridge would not stop, the new bridge did not answer, or the answering bridge's bind does not match your choice), states the state that is **actually live** — the old bridge keeps serving its old setting, untouched, until a new one is confirmed — and offers the fallbacks: press **Restart bridge** to try again, or quit Apex fully and relaunch. A restart never leaves a half-state behind.
 
