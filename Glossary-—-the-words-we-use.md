@@ -1,3 +1,5 @@
+# Glossary — the words we use
+
 ## Glossary — the words we use, in plain words
 
 Every special word in this wiki, explained once, in the order you are most likely to meet it. If a page ever uses a word that is not clear, it should be in this list.
@@ -38,6 +40,6 @@ Every special word in this wiki, explained once, in the order you are most likel
 
 **Sudo / root** — **root** is the master account that can do anything on the machine. **Sudo** is asking to borrow it for one job.
 
-**Backend** — which engine the dashboard talks to. **Live** is the real bridge and model. **Mock** is a pretend one for trying the buttons safely.
+**Backend** — the engine the dashboard talks to. In the shipped app it is always **Live**: the real bridge and model. (The Apex test bench in the space keeps its own labeled Mock/Live switch for testing; that switch is not part of this app.)
 
 **Catalog** — the list the Chips and RAG tabs build by searching GitHub. It is a search result, not a store — the chips and packs themselves live in their repositories.
