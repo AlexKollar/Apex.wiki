@@ -2,7 +2,7 @@
 
 ## Chips — chips, the catalog, and the Studio
 
-A chip is a small Python module shipped as a **chip**: a .png whose entire codebase rides inside the image. A loadable chip declares `command`, `use`, `aliases` and `params`, and defines `run(arguments)`. Chips reach Navi through `navi_internal.navi_instance` — `print_message(text)` to speak, `llm_chat(message)` to ask her model, `process_message(text)` for her full pipeline. Every method is written up in full on this wiki's **Navi Chip Functions** page — the documentation is their home; Chip Studio's one pointer is a button that opens the Docs there.
+A chip is a small Python module shipped as a **chip**: a .png whose entire codebase rides inside the image. A loadable chip declares `command`, `use`, `aliases` and `params`, and defines `run(arguments)`. Chips reach Navi through `navi_internal.navi_instance` — `print_message(text)` to speak, `llm_chat(message)` to ask her model, `process_message(text)` for her full pipeline. Every method is written up in full on this wiki's **Navi Chip Functions** page — the documentation is their home.
 
 **Navi User Repo (NUR)** searches GitHub for repos tagged `navi-chips` — that topic is the whole store. The Saints Sec Chips and Community Chips tabs are where you find and install chips: a card there shows whether you already have the chip, and that is all it does with it. A chip that is already on this machine — installed from its repo, or forged in Chip Studio under the same name — reads **INSTALLED** on its catalog card and its Install button sits grayed out: there is no second install over the copy you have. Install tracks the latest release; a newer release offers an update, which you take from the chip's card on the Local Chips tab. **Chip Studio** is where chips are written: a full code editor with highlighting, find, templates, and a live structure check. To publish: public repo, the `navi-chips` topic, a release tag as the version.
 
@@ -22,4 +22,12 @@ A **chip** is a small Python program Navi can run. A chip is a set of files: `ro
 1. It can list other names in `aliases` and describe its inputs in `params` (what `-help` shows).
 1. It defines `run(arguments)` — the part Navi calls; `arguments.text` is the words typed after the chip's name.
 
-Through navi_instance a chip can `print_message(text)` (show a line), `llm_chat(text)` (ask her model), `process_message(text)` (hand text to Navi as if typed), `get_user()` / `set_user(name)`, `clear_terminal()`, and `chat_with_navi()`. Every one of those functions is explained in full — what it takes, what it gives back, and when to reach for it — on this wiki's **Navi Chip Functions** page, in the sidebar. **Making one:** Chips tab → Chip Studio → name it, write root.py, add helper files in the file list, Forge chip. The whole file set packs into the chip picture. The editor colors code, guides indents, folds blocks, finds words in every file, saves on its own, underlines missing pieces, and goes full screen — its toolbar holds the rest (command palette, outline, zoom, wrap). The writing desk itself has its own page in the sidebar: **The Chip Studio editor**.
+Through navi_instance a chip can `print_message(text)` (show a line), `llm_chat(text)` (ask her model), `process_message(text)` (hand text to Navi as if typed), `get_user()`/`set_user(name)`, `clear_terminal()`, and `chat_with_navi()`. Every one of those functions is explained in full — what it takes, what it gives back, and when to reach for it — on this wiki's **Navi Chip Functions** page, in the sidebar. **Making one:**
+
+1. Chips tab → Chip Studio.
+1. Name it.
+1. Write root.py.
+1. Add helper files in the file list.
+1. Forge chip.
+
+The whole file set packs into the chip picture. The editor colors code, guides indents, folds blocks, finds words in every file, saves on its own, underlines missing pieces, and goes full screen — its toolbar holds the rest (command palette, outline, zoom, wrap). The writing desk itself has its own page in the sidebar: **The Chip Studio editor**.
