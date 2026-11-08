@@ -13,9 +13,11 @@
 
 **Knowledge & RAG**
 - [[RAG packs & exports]]
+- [[The Vault]]
 
 **Settings & updates**
 - [[Settings & persona]]
+- [[DHD — Apex from anywhere]]
 - [[GitHub — the pulse, issues & backups]]
 - [[Installing & updating]]
 
