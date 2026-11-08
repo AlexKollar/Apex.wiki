@@ -2,13 +2,26 @@
 
 ## The pulse — a peek into the project
 
-The **GitHub** item in the side menu is her window into the project itself: `AlexKollar/Apex`, the repo this rebuild lives in (the original Navi she grew from stays at SaintsSec/Navi as the legacy archive). The section has four tabs. **Overview** is the pulse: the repo's description, its stars, forks, and watchers, the latest release, the most recent commits, the open-issue count, and when it last moved — read live from GitHub through the bridge, with a Refresh button, and honest about it when a read fails. **Issues** is the repo's current open-issues list — number, title, labels, author, when it last changed — also live, also refreshable. **Roadmap** is Alex's project board for Apex and **Discussions** are the project's open forum: in her desktop window each opens as a webview in its own window — GitHub will not be framed inside a web page, so where no webview exists the tab says so and links out to GitHub instead of showing a blank frame. At the bottom of the Issues, Roadmap, and Discussions tabs sits one quiet link to the matching place on GitHub — file an issue, open the board, start a discussion. **Looking needs no account at all**, in any tab. The issues and the pulse's release and commit entries wear cards, like the rest of the app. Clicking an issue opens its log in a window of its own — in her desktop window, a native window of the app like the Roadmap and Discussions windows; in a plain browser, a new tab — never framed inside her window. Filing an issue happens on that page too: when you write one, GitHub asks you to sign in there, with your own account. That is GitHub's door, not Navi's — she never stands between you and it. Account things — sign-in, backup, import — live in **Settings → GitHub & Backup**; this section is for looking at the project.
+The **GitHub** item in the side menu is her window into the project itself: `AlexKollar/Apex`, the repo this rebuild lives in (the original Navi she grew from stays at SaintsSec/Navi as the legacy archive). The section has four tabs:
+
+- **Overview** is the pulse: the repo's description, its stars, forks, and watchers, the latest release, the most recent commits, the open-issue count, and when it last moved — read live from GitHub through the bridge, with a Refresh button, and honest about it when a read fails.
+- **Issues** is the repo's current open-issues list — number, title, labels, author, when it last changed — also live, also refreshable.
+- **Roadmap** is Alex's project board for Apex.
+- **Discussions** are the project's open forum.
+
+In her desktop window, Roadmap and Discussions each open as a webview in its own window — GitHub will not be framed inside a web page, so where no webview exists the tab says so and links out to GitHub instead of showing a blank frame. At the bottom of the Issues, Roadmap, and Discussions tabs sits one quiet link to the matching place on GitHub — file an issue, open the board, start a discussion. **Looking needs no account at all**, in any tab. Clicking an issue opens its log in a window of its own — in her desktop window, a native window of the app like the Roadmap and Discussions windows; in a plain browser, a new tab — never framed inside her window. Filing an issue happens on GitHub's own pages too: when you write one, GitHub asks you to sign in there, with your own account. That is GitHub's door, not Navi's — she never stands between you and it. Account things — sign-in, backup, import — live in **Settings → GitHub & Backup**; this section is for looking at the project.
 
 ## Signing in — only for GitHub things, never for Navi
 
-Navi **never** needs you to sign in. She starts, chats, runs commands, uses her chips and knowledge packs, and works with no internet at all — signed out, forever, if you like. Signing in exists for one reason: a few actions write to GitHub (publishing, backups, and imports, below), and GitHub only lets an account write to its own things.
+Navi **never** needs you to sign in. She starts, chats, runs commands, uses her chips and knowledge packs, and works with no internet at all — signed out, forever, if you like. Signing in exists for one reason: a few actions write to GitHub (backups and imports, below), and GitHub only lets an account write to its own things.
 
-**What signing in turns on:** Publish to GitHub for your RAG packs and chips (Navi creates the repo, applies the topic, and uploads the files; you just publish the release), automatic backups to a repo under your own account, and taking part in the GitHub section's live issues, roadmap, and discussions — looking never needed an account; joining in does. None of it is required: **Export for GitHub** is always available, signed in or not — sign-in only adds the upload route; it never gates exporting or publishing by hand.
+**What signing in turns on:**
+
+- **Publish to GitHub** for your RAG packs and chips (Navi creates the repo, applies the topic, and uploads the files; you just publish the release).
+- **Automatic backups** to a repo under your own account.
+- **Taking part** in the GitHub section's live issues, roadmap, and discussions — looking never needed an account; joining in does.
+
+None of it is required: **Export for GitHub** is always available, signed in or not — sign-in only adds the upload route; it never gates exporting or publishing by hand.
 
 Sign-in uses GitHub's **Device Flow** — the way made for apps like hers. Press **Sign in with GitHub** and you get a short code. Open `github.com/login/device` in your browser, type the code, and say yes. GitHub tells Navi you're in. Your password is never typed into Navi, and there is no secret key hidden inside the app. The token GitHub hands back is kept in one file on your own machine (`config/github-auth.json`, readable only by you). It is **never** written into a backup and never logged.
 
