@@ -13,7 +13,9 @@ Each machine has a **Mesh card**: one copyable block holding its name, its node 
 3. On the second machine, turn Mesh on, paste the card into **Add a peer**, and add it.
 4. Do the same in the other direction — each machine needs the other's card.
 
-Pairing is the consent act: a paired machine is a trusted machine. Either side can unpair at any time by removing the card, and the lending side can untick a peer's **can borrow** to stop that one machine from borrowing without unpairing it.
+Pairing is the consent act: a paired machine is a trusted machine. Pairing alone authorizes inbound requests — a validly signed request from a paired machine is accepted, with no further per-peer gate. The per-peer **can borrow** flag gates only outbound borrowing: unticking a peer's **can borrow** on this machine stops *this* machine borrowing from that peer, without unpairing it — it does not stop that peer borrowing from this machine. Either side can unpair at any time by removing the card.
+
+**Pairing cards also travel as pictures.** **Show my Mesh card** offers **Download PNG card**: a real .png whose face is the card a person reads — the machine's name, its node identity, and the offer in words (its capabilities, the lending limits it is configured with, whether it lends when idle or even while busy) — with the whole card embedded inside the picture, in the same data-in-picture format the chips use. On the other machine, drop the picture onto the Mesh page's **Paired machines** area, or use **Upload a PNG card** there: the peer is added exactly as a pasted text card adds it — same validation, same record — and text cards from every earlier build still pair. Send the original picture inside a **.zip**: chat apps like Discord recompress uploaded pictures and strip the data out, so a picture that arrives with its payload gone is refused with that explanation — no readable Mesh card data, probably recompressed by a chat app, resend the original inside a .zip. A damaged or cut-short payload, a chip cartridge dropped in by mistake, and a file that is not a PNG at all are each refused with their own specific words — never a silent no-op.
 
 ## Borrowing — automatic, with off switches
 
@@ -29,15 +31,21 @@ If the lender is **busy**, your machine waits a short grace (2 seconds by defaul
 
 CLI mode, chips, and every built-in route never borrow. Only model answers do.
 
+## Peer health checks — the roster checks itself
+
+The bridge watches its peers itself: while Mesh is on, a background health check probes every paired peer about every thirty seconds — and immediately when a peer is paired and when Mesh is turned on — so a pair reaches "checked" on its own, with no chat sent. A probe result does not decay: the roster and the status column keep the last word — *unreachable — unauthorized (last checked 42s ago)* — until a newer check replaces it, and "not checked yet" means only that no check has ever run. The bridge log notes a peer going dark or coming back, with the reason, and stays quiet otherwise.
+
 ## Lending — automatic when idle, off means off
 
 Lending can only be turned **on** from the lending machine's own dashboard, in person, at that machine. It cannot be armed through the DHD door. Turning it off works from anywhere you are signed in — and **Stop lending now** ends lending and aborts a borrowed generation already running, mid-flight, at once.
 
 A lender serves only inside the limits you set:
 
-- **Idle only** (on by default): the machine must have been quiet for 60 seconds, and no local generation may be running.
-- **Share cap**: borrowed work may take at most 25% of any rolling hour.
-- **Generation caps**: at most 20 borrowed generations an hour, and at most 10 an hour for any one machine.
+- **Lend only when idle** (on by default): while it is on, the machine must have been quiet for 60 seconds before it lends. Turn it off and the machine lends without waiting to be idle, borrowed generations running alongside your own work — your own replies may slow down. In both postures, a request that arrives while a generation is already running is refused busy: one borrowed generation at a time still holds, and a request that arrives mid-generation waits for the next slot, as it always has.
+- **Share cap**: borrowed work may take at most 25% of any rolling hour by default — set it on the Mesh page, in the Lending section beside the Caps line, from 1% to 100%.
+- **Generation caps**: at most 20 borrowed generations an hour, and at most 10 an hour for any one machine, by default — set each on the Mesh page, in the Lending section beside the Caps line, from 1 to 10,000 an hour.
+
+The caps save into the machine's config and govern the very next admission and the very next card it shows — no restart — and because the card advertises the caps you set, a paired machine sees the real offer instead of the defaults. A fresh install still lends at most 25% of each hour, 20 generations an hour, 10 per machine, until you say otherwise.
 
 Your own work always wins: a local request takes the next slot ahead of any new borrowed work, though it never kills a borrowed answer already running. A request whose assembled context exceeds the lender's context setting is refused whole — never silently truncated.
 
@@ -65,3 +73,4 @@ Mesh always travels through its **own dedicated TLS listener** on the Mesh port 
 - **Replies keep saying "answered locally" with a busy / cap / idle note.** The lender is doing its job: it is mid-answer, over its caps for the hour, or not idle yet. The note names which. Wait, or raise the caps on the lender.
 - **"<machine> dropped mid-answer."** The lender went away during a reply — its operator hit Stop lending now, or the machine or its bridge stopped. Your reply was written locally, whole. Check the lender.
 - **A peer shows unreachable.** Its Mesh is off, its bridge is stopped, or the address on its card no longer reaches it. Re-check the card's addresses on the lender itself first.
+- **A recorded drop stays on the roster.** Once a lender has died mid-answer, the drop it left on the roster is not erased by the next failed check — cached or fresh. The drop stands until a check actually succeeds, a borrow is served, or five minutes pass, so the status row does not fall back to a plain "unreachable" and lose the warning the drop earned.
