@@ -5,6 +5,9 @@
 - [[Chat & CLI mode]]
 - [[Voice & calls]]
 
+**Navi Mesh**
+- [[Mesh]]
+
 **Chips**
 - [[Chips development guide]]
 - [[Navi Chip Functions]]
