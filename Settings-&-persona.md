@@ -12,7 +12,7 @@ The **Memory** tab holds the leash: **She saves on her own** (the default), **As
 
 ## Memory, the updater, and Settings
 
-**Memory** holds local memory entries and the known chats. **RAG** holds her knowledge packs (the section above). The **Vault** holds the shared desk of notes — hers and yours. The **Updater** watches the release channel. **Settings** is organized into topic tabs, and every setting lives under exactly one:
+**Memory** holds local memory entries and the known chats. **RAG** holds her knowledge packs (the section above). The **Vault** holds the shared desk of notes — hers and yours. The **Updater** watches the release channel — **Stable** (the default) follows full releases only, **Edge** follows the newest release including pre-releases. **Settings** is organized into topic tabs, and every setting lives under exactly one:
 
 - **Operator & Persona** — what she calls you, and the Soul and Memory editors.
 - **Appearance** — the theme picker.
