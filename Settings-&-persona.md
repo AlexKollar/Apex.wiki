@@ -1,8 +1,14 @@
-# Settings & persona
-
 ## Her persona — Soul and Memory
 
 Navi's personality is two documents in `config/`: `soul.md` (who she is) and `memory.md` (what she carries). The bridge builds her system prompt from them on every chat. Both are editable in Settings, along with what she calls you. Nothing overwrites them once they exist: updates, reinstalls, and even a --fresh install stash and restore them, along with her installed chips and the llamafile. Only a first install creates them fresh.
+
+## Memory from chat — she writes things down herself
+
+Navi pulls memories out of the conversation itself, two ways. **The trigger:** tell her *remember this*, *remember: …*, or *save this to your memory* — or tap **Save to memory** under any of your messages in Chat — and she writes the fact down. **On her own:** when you say something durable — a fact about you, a preference, a decision, a commitment, a correction — she saves it in the same reply she was already giving, with no extra round-trip. Small talk, command output, and questions are never saved.
+
+**Nothing is saved silently.** Every save leaves a receipt in the chat showing exactly what she wrote, word for word, with a one-tap **Undo**. A save that corrects an existing entry **replaces** it — the receipt shows the old line struck through, and Undo restores it. **Secrets are never saved**, on any path: ask her to remember a password, a key, or a card number and she refuses, says why, and the receipt shows no payload.
+
+The **Memory** tab holds the leash: **She saves on her own** (the default), **Ask first** (each autonomous save waits as a proposal — in the chat receipt and in the Memory tab — until you approve or dismiss it), or **Only when I say** (trigger only). Every entry in the Memory list says how it got there: added by hand, from chat because you asked, from chat on her call, or from chat as a correction.
 
 ## Memory, the updater, and Settings
 
