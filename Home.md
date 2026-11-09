@@ -9,6 +9,9 @@ The built-in documentation from the Apex app, mirrored here. **Powered by Navi. 
 - [[Chat & CLI mode]]
 - [[Voice & calls]]
 
+## Navi Mesh
+- [[Mesh]]
+
 ## Chips
 - [[Chips development guide]]
 - [[Navi Chip Functions]]
