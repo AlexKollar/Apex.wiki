@@ -8,7 +8,7 @@ Mesh is off until you turn it on, and it works between machines **you** pair by 
 
 Each machine has a **Mesh card**: a PNG picture holding its name, its node id, its public key, the fingerprint of the certificate its Mesh door serves, the addresses it can be reached at, and a **capabilities block** — an honest self-report of the machine's hardware class, GPU or CPU, RAM, model, speed class, and the caps it lends under, so a borrower can see what it is borrowing from before it asks.
 
-1. On the first machine, open the **Mesh page** (Mesh in the left menu), turn Mesh on, and give the machine a name.
+1. On the first machine, open the **Mesh page** (Mesh, under **Apex | Systems** in the left menu), turn Mesh on, and give the machine a name.
 2. Choose **Show my Mesh card** and **Download PNG card**.
 3. On the second machine, turn Mesh on, drop the picture onto the Mesh page's **Paired machines** area, or use **Upload a PNG card** there, and add it.
 4. Do the same in the other direction — each machine needs the other's card.
@@ -33,7 +33,7 @@ CLI mode, chips, and every built-in route never borrow. Only model answers do.
 
 ## Peer health checks — the roster checks itself
 
-The bridge watches its peers itself: while Mesh is on, a background health check probes every paired peer about every thirty seconds — and immediately when a peer is paired and when Mesh is turned on — so a pair reaches "checked" on its own, with no chat sent. A probe result does not decay: the roster and the status column keep the last word — *unreachable — unauthorized (last checked 42s ago)* — until a newer check replaces it, and "not checked yet" means only that no check has ever run. The bridge log notes a peer going dark or coming back, with the reason, and stays quiet otherwise. The status column's **Servers** group lists them in product order — **Navi** (the engine), **Apex Node**, **Apex Mesh**, **Apex DHD**.
+The bridge watches its peers itself: while Mesh is on, a background health check probes every paired peer about every thirty seconds — and immediately when a peer is paired and when Mesh is turned on — so a pair reaches "checked" on its own, with no chat sent. A probe result does not decay: the roster and the status column keep the last word — *unreachable — unauthorized (last checked 42s ago)* — until a newer check replaces it, and "not checked yet" means only that no check has ever run. The bridge log notes a peer going dark or coming back, with the reason, and stays quiet otherwise. The status column's **Servers** group lists them in product order — **Navi** (the engine), **Apex | Node**, **Apex | Mesh**, **Apex | DHD**.
 
 ## Lending — automatic when idle, off means off
 
