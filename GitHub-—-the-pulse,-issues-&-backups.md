@@ -9,7 +9,7 @@ The **GitHub** item in the side menu is her window into the project itself: `Ale
 - **Roadmap** is Alex's project board for Apex.
 - **Discussions** are the project's open forum.
 
-In her desktop window, Roadmap and Discussions each open as a webview in its own window — GitHub will not be framed inside a web page, so where no webview exists the tab says so and links out to GitHub instead of showing a blank frame. At the bottom of the Issues, Roadmap, and Discussions tabs sits one quiet link to the matching place on GitHub — file an issue, open the board, start a discussion. **Looking needs no account at all**, in any tab. Clicking an issue opens its log in a window of its own — in her desktop window, a native window of the app like the Roadmap and Discussions windows; in a plain browser, a new tab — never framed inside her window. Filing an issue happens on GitHub's own pages too: when you write one, GitHub asks you to sign in there, with your own account. That is GitHub's door, not Navi's — she never stands between you and it. Account things — sign-in, backup, import — live in **Settings → GitHub & Backup**; this section is for looking at the project.
+In her desktop window, Roadmap and Discussions each open as a webview in its own window — GitHub will not be framed inside a web page, so where no webview exists the tab says so and links out to GitHub instead of showing a blank frame. At the bottom of the Issues, Roadmap, and Discussions tabs sits one quiet link to the matching place on GitHub — file an issue, open the board, start a discussion. **Looking needs no account at all**, in any tab. Clicking an issue opens its log in a window of its own — in her desktop window, a native window of the app — and the GitHub section's live issues, roadmap, and discussions live in **Settings → GitHub & Backup**; this section is for looking at the project.
 
 ## Signing in — only for GitHub things, never for Navi
 
@@ -17,7 +17,7 @@ Navi **never** needs you to sign in. She starts, chats, runs commands, uses her 
 
 **What signing in turns on:**
 
-- **Publish to GitHub** for your RAG packs and chips (Navi creates the repo, applies the topic, and uploads the files; you just publish the release).
+- **Publish to GitHub** for your RAG packs and chips (Navi does the whole chain: repo, topic, files, tag, and the published release with the picture attached).
 - **Automatic backups** to a repo under your own account.
 - **Taking part** in the GitHub section's live issues, roadmap, and discussions — looking never needed an account; joining in does.
 
@@ -48,6 +48,6 @@ The essentials checklist in Settings → GitHub & Backup starts with all eight e
 
 ## When backups happen, and bringing her back
 
-You pick how often: **every day, every 3 days, every 5 days, or every 7 days**. Navi checks the clock herself — when she starts, and while she is running — and when a backup is due and she is signed in, she runs it. That is the honest limit: **backups happen while Navi is running.** If the machine is off when one comes due, it simply runs at her next start. Settings → GitHub & Backup shows the last backup's time and what it wrote, and the same for the last import — and the status column carries a **Backup** section with the last backup's time and result at a glance (or says plainly that no backup has run yet).
+You pick how often: **every day, every 3 days, every 5 days, or every 7 days**. Navi checks the clock herself — when she starts, and while she is running — and when a backup is due and she is signed in, she runs it. That is the honest limit: **backups happen while Navi is running**. If the machine is off when one comes due, it simply runs at her next start. Settings → GitHub & Backup shows the last backup's time and what it wrote, and the same for the last import — and the status column carries a **Backup** section with the last backup's time and result at a glance (or says plainly that no backup has run yet).
 
 **Import** (in Settings → GitHub & Backup) is how a backup becomes a Navi again — on a fresh install, or any time you want to roll back to the backed-up her. Press **Preview what would change** first: it lists, essential by essential, what the backup holds and what restoring it would replace. Nothing is overwritten until you press **Confirm import**. What was never backed up — transcripts, the old machine's hardware numbers, voice models — starts fresh, which is exactly what a new home should do.
