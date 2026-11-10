@@ -39,6 +39,7 @@ The backup carries **only the essentials** — the things a fresh Navi needs to 
 - Her **installed chips** — the whole chips, so they come back working, not just named.
 - Her **RAG packs** — their documents, their built indexes, and which ones are switched on.
 - Her **workflows** — the saved chains of chips.
+- **Vault** — your encrypted notes and files, carried encrypted.
 - **Mesh pairing cards** — this machine's own card as a PNG, plus one PNG per paired peer; the node keypair never rides a backup.
 
 Some things are **never** backed up, on purpose: your chat transcripts and call logs (those are history, not identity), caches and log files, her **hardware profile** (a new machine gets profiled fresh at its own install — an old machine's numbers must never be forced onto it), and her voice model files (big downloads that reinstall themselves; her voice *settings* are backed up).
