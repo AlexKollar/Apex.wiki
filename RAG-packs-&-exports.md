@@ -18,6 +18,8 @@ The Packs list's **Export for GitHub** button packages a pack into exactly that 
 - a .gitignore, and
 - the pack's built index.json, shipped as a reference copy — installing Navi rebuilds the index locally from the documents, so the two can never disagree.
 
+A pack can ride a picture, too. **Export as PNG** on a pack's card draws its knowledge cartridge: one picture carrying the pack's manifest and every document's full text, compressed inside the image in a PNG text block (keyword `navi-rag`). Hand someone the picture and they install the pack from the picture alone — **Install from a picture…** on this tab, or a drop onto ChipDeck — and the index is built on their machine at install time from the texts inside: a cartridge never carries an index, and nothing reads the picture when her answers draw on the pack. Installed from a picture, a pack is a pack in every way — same folder, same index, same active toggle. There is a ceiling: a cartridge may run to 8 MB of picture; past it the export refuses in plain words and the ZIP stays the way to carry that pack — nothing is ever truncated to squeeze into a picture. Pictures carry their data in an invisible text block, and some places strip it — send the original file inside a `.zip`.
+
 Installed packs and their indexes are on the persistence keep-list with her chips and voice models: updates and --fresh installs keep them. The folder starts empty — Navi ships with no pre-installed packs.
 
 ## The Packs list — cards, like the chips
@@ -29,7 +31,7 @@ The catalog half of the Packs list wears the same flip cards as the chips catalo
 1. Forge the pack in RAG Studio. On its card in the Packs list, press **Edit README** if you want your own words on its GitHub page — your edited README is kept with the pack and ships in the export and the upload alike (Restore generated README undoes it).
 1. **Signed in to GitHub:** type a version like `0.1.0` and press **Publish to GitHub**. Check the repo name — pre-filled from the pack's name, yours to edit — and confirm. Navi creates the public repo if it is new, sets the `navi-rag` topic on its own, and uploads the files; an existing repo is updated, and she says so.
 1. **Not signed in:** press **Export for GitHub** and download the ZIP instead. Make a new public repository on GitHub, unzip the export at its top, and add the topic `navi-rag` (repo page → About gear → Topics).
-1. Either way, the last step is yours: publish the release on GitHub — the version tag is created with that publish, so tag it with the same version. Navi never releases for you.
+1. With the ZIP route, the last step is yours: on GitHub, publish the release — the version tag is created with that publish, so use the pack version from the manifest. With **Publish to GitHub** the release is published for you, knowledge cartridge attached (a pack too big for a picture releases without one, and says so).
 
 **Inside the export:**
 
