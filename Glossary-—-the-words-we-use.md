@@ -20,7 +20,7 @@ Every special word in this wiki, explained once, in the order you are most likel
 
 **ChipDeck** — the binder for everything that rides a picture: every installed chip, every Mesh pairing card, and every knowledge pack, each shown as its actual picture with its actions gathered on its own sleeve. Drop a picture onto it and the picture installs through its own door.
 
-**Glyph** — the single chunky pixel symbol drawn on a chip's face that says what the chip does — a key for cryptex, a hash mark for a hasher, a book for knowledge. It is named in the chip's manifest (`glyph` in `navi-chip.json`); with none named, a keyword read of the chip's name and description picks one.
+**Glyph** — the single chunky pixel symbol drawn on a chip's face that says what the chip does — a key for cryptex, a hash mark for a hasher, a book for knowledge. It is named in the chip's manifest (`glyph` in `navi-chip.json`); with none named, a keyword read of the chip's name and description picks one. Glyphs are drawn at 20×20 as filled silhouettes. A manifest may declare its own icon art instead, on the same grid; declared art outranks the glyph.
 
 **root.py** — a chip's main file, the one Navi runs. Every chip has exactly one. Other files are helpers it can bring in with `import`.
 
