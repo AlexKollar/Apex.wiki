@@ -18,6 +18,10 @@ Every special word in this wiki, explained once, in the order you are most likel
 
 **Chip** — a chip packed into one picture file. The code hides inside the image. Share the picture and you have shared the chip.
 
+**ChipDeck** — the binder for everything that rides a picture: every installed chip, every Mesh pairing card, and every knowledge pack, each shown as its actual picture with its actions gathered on its own sleeve. Drop a picture onto it and the picture installs through its own door.
+
+**Glyph** — the single chunky pixel symbol drawn on a chip's face that says what the chip does — a key for cryptex, a hash mark for a hasher, a book for knowledge. It is named in the chip's manifest (`glyph` in `navi-chip.json`); with none named, a keyword read of the chip's name and description picks one.
+
 **root.py** — a chip's main file, the one Navi runs. Every chip has exactly one. Other files are helpers it can bring in with `import`.
 
 **Workflow** — chips lined up in a row, where each one's answer is handed to the next one, like a bucket brigade.
@@ -25,6 +29,8 @@ Every special word in this wiki, explained once, in the order you are most likel
 **Pack** — a bundle of documents Navi can look things up in before she answers. One pack is one topic.
 
 **Index** — the map a pack builds from its documents, so Navi can find the right page fast instead of reading everything every time.
+
+**Knowledge cartridge** — a pack's picture: one PNG carrying the pack's manifest and every document's full text, compressed inside the image. Hand someone the picture and they install the pack from the picture alone; the index is built on their machine at install time.
 
 **Active** — switched on. Only active packs feed her answers.
 
