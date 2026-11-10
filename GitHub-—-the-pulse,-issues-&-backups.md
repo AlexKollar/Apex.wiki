@@ -2,7 +2,7 @@
 
 ## The pulse — a peek into the project
 
-The **GitHub** item in the side menu is her window into the project itself: `AlexKollar/Apex`, the repo this rebuild lives in (the original Navi she grew from stays at SaintsSec/Navi as the legacy archive). The section has four tabs:
+The **GitHub** item in the side menu, under **Apex | Utilities**, is her window into the project itself: `AlexKollar/Apex`, the repo this rebuild lives in (the original Navi she grew from stays at SaintsSec/Navi as the legacy archive). The section has four tabs:
 
 - **Overview** is the pulse: the repo's description, its stars, forks, and watchers, the latest release, the most recent commits, the open-issue count, and when it last moved — read live from GitHub through the bridge, with a Refresh button, and honest about it when a read fails.
 - **Issues** is the repo's current open-issues list — number, title, labels, author, when it last changed — also live, also refreshable.
