@@ -8,15 +8,16 @@ Navi pulls memories out of the conversation itself, two ways. **The trigger:** t
 
 **Nothing is saved silently.** Every save leaves a receipt in the chat showing exactly what she wrote, word for word, with a one-tap **Undo**. A save that corrects an existing entry **replaces** it — the receipt shows the old line struck through, and Undo restores it. **Secrets are never saved**, on any path: ask her to remember a password, a key, or a card number and she refuses, says why, and the receipt shows no payload.
 
-The **Memory** tab holds the leash: **She saves on her own** (the default), **Ask first** (each autonomous save waits as a proposal — in the chat receipt and in the Memory tab — until you approve or dismiss it), or **Only when I say** (trigger only). Every entry in the Memory list says how it got there: added by hand, from chat because you asked, from chat on her call, or from chat as a correction.
+The **Memories** tab holds the leash: **She saves on her own** (the default), **Ask first** (each autonomous save waits as a proposal — in the chat receipt and in the Memories tab — until you approve or dismiss it), or **Only when I say** (trigger only). Every entry in the Memories list says how it got there: added by hand, from chat because you asked, from chat on her call, or from chat as a correction.
 
-## Memory, the updater, and Settings
+## Memories, the updater, and Settings
 
-**Memory** holds local memory entries and the known chats. **RAG** holds her knowledge packs (the section above). The **Vault** holds the shared desk of notes — hers and yours. The **Updater** watches the release channel — **Stable** (the default) follows full releases only, **Edge** follows the newest release including pre-releases. **Settings** is organized into topic tabs, and every setting lives under exactly one:
+**Memories** holds local memory entries. The known chats live in the **Chats**, fixed at the top of the status column on the **Chat** page. **RAG** holds her knowledge packs (the section above). The **Vault** holds the shared desk of notes — hers and yours. The **Updater** watches the release channel — **Stable** (the default) follows full releases only, **Edge** follows the newest release including pre-releases. **Settings** is organized into topic tabs, and every setting lives under exactly one:
 
 - **Operator & Persona** — what she calls you, and the Soul and Memory editors.
 - **Appearance** — the theme picker.
 - **Voice** — her voice settings.
+- **Memories** — what Navi remembers from chat: the entries she has kept, the save-mode, and the proposals she has made. The Memory document editor stays under **Operator & Persona**.
 - **GitHub & Backup** — sign-in and the backup/import block.
 - **System** — the hardware profile (the detected profile, its override, and re-detect), plus installed commands.
 
@@ -40,9 +41,9 @@ Pick one and it stays picked — the choice is saved in your config like the oth
 
 **Hardware profile.** Settings' System tab shows the profile the installer made of your machine: what it detected (the CPU and its core count, how much memory, the graphics chip — separate or built in, and its memory), and the settings it chose from that — threads, context size, batch size, and graphics layers. Her settings are picked from *your* machine at install, never copied from the developer's: a modest laptop gets the proven gentle numbers, a strong machine gets more room. Type your own numbers to override them, or press **Re-detect** to profile the machine again and return to the automatic choice. The installer writes what it found and why it chose it to `hardware-profile.log` in the install folder.
 
-## Apex Node — Apex on your phone or tablet
+## Apex | Node — Apex on your phone or tablet
 
-The **DHD page** holds the **Apex Node** [local] controls, under the DHD options — Settings' System tab keeps only a pointer to them. Apex Node is **off by default**: off, Apex answers only this machine. Turn it on and she also serves her page to your **home network** — the same Apex, in a phone or tablet browser. The choice is saved in `config/navi.config.json` with your other settings and kept across updates. Flipping the switch is the whole job: Apex **restarts her own bridge** so the choice takes effect — the row says **Restarting the bridge…** while it happens, then confirms the live state read from the bridge that actually answers: **On your network**, or **This machine only**. Turning it off is the same one flip in reverse. No relaunching the app yourself, no hunting for a process.
+The **DHD page** holds the **Apex | Node** [local] controls, under the DHD options — Settings' System tab keeps only a pointer to them. Apex | Node is **off by default**: off, Apex answers only this machine. Turn it on and she also serves her page to your **home network** — the same Apex, in a phone or tablet browser. The choice is saved in `config/navi.config.json` with your other settings and kept across updates. Flipping the switch is the whole job: Apex **restarts her own bridge** so the choice takes effect — the row says **Restarting the bridge…** while it happens, then confirms the live state read from the bridge that actually answers: **On your network**, or **This machine only**. Turning it off is the same one flip in reverse. No relaunching the app yourself, no hunting for a process.
 
 If a restart ever fails, the row says so in plain words: it names the step that failed (the old bridge would not stop, the new bridge did not answer, or the answering bridge's bind does not match your choice), states the state that is **actually live** — the old bridge keeps serving its old setting, untouched, until a new one is confirmed — and offers the fallbacks: press **Restart bridge** to try again, or quit Apex fully and relaunch. A restart never leaves a half-state behind.
 
