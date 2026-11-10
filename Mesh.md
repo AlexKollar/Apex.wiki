@@ -6,16 +6,16 @@ Mesh is off until you turn it on, and it works between machines **you** pair by 
 
 ## Pairing — the card is the handshake
 
-Each machine has a **Mesh card**: one copyable block holding its name, its node id, its public key, the fingerprint of the certificate its Mesh door serves, the addresses it can be reached at, and a **capabilities block** — an honest self-report of the machine's hardware class, GPU or CPU, RAM, model, speed class, and the caps it lends under, so a borrower can see what it is borrowing from before it asks.
+Each machine has a **Mesh card**: a PNG picture holding its name, its node id, its public key, the fingerprint of the certificate its Mesh door serves, the addresses it can be reached at, and a **capabilities block** — an honest self-report of the machine's hardware class, GPU or CPU, RAM, model, speed class, and the caps it lends under, so a borrower can see what it is borrowing from before it asks.
 
 1. On the first machine, open the **Mesh page** (Mesh in the left menu), turn Mesh on, and give the machine a name.
-2. Choose **Show my Mesh card** and copy the whole block.
-3. On the second machine, turn Mesh on, paste the card into **Add a peer**, and add it.
+2. Choose **Show my Mesh card** and **Download PNG card**.
+3. On the second machine, turn Mesh on, drop the picture onto the Mesh page's **Paired machines** area, or use **Upload a PNG card** there, and add it.
 4. Do the same in the other direction — each machine needs the other's card.
 
 Pairing is the consent act: a paired machine is a trusted machine. Pairing alone authorizes inbound requests — a validly signed request from a paired machine is accepted, with no further per-peer gate. The per-peer **can borrow** flag gates only outbound borrowing: unticking a peer's **can borrow** on this machine stops *this* machine borrowing from that peer, without unpairing it — it does not stop that peer borrowing from this machine. Either side can unpair at any time by removing the card.
 
-**Pairing cards also travel as pictures.** **Show my Mesh card** offers **Download PNG card**: a real .png whose face is the card a person reads — the machine's name, its node identity, and the offer in words (its capabilities, the lending limits it is configured with, whether it lends when idle or even while busy) — with the whole card embedded inside the picture, in the same data-in-picture format the chips use. On the other machine, drop the picture onto the Mesh page's **Paired machines** area, or use **Upload a PNG card** there: the peer is added exactly as a pasted text card adds it — same validation, same record — and text cards from every earlier build still pair. Send the original picture inside a **.zip**: chat apps like Discord recompress uploaded pictures and strip the data out, so a picture that arrives with its payload gone is refused with that explanation — no readable Mesh card data, probably recompressed by a chat app, resend the original inside a .zip. A damaged or cut-short payload, a chip cartridge dropped in by mistake, and a file that is not a PNG at all are each refused with their own specific words — never a silent no-op.
+**Pairing is the picture, only.** **Show my Mesh card** offers **Download PNG card**: a real .png whose face is the card a person reads — the machine's name, its node identity, and the offer in words (its capabilities, the lending limits it is configured with, whether it lends when idle or even while busy) — with the whole card embedded inside the picture, in the same data-in-picture format the chips use. On the other machine, drop the picture onto the Mesh page's **Paired machines** area, or use **Upload a PNG card** there: the peer is added with the same validation and the same record as any imported card. A text card saved from an earlier build can no longer be used — the Mesh page no longer shows a copyable card or takes a pasted one, so re-download that machine's card as a PNG instead. Send the original picture inside a **.zip**: chat apps like Discord recompress uploaded pictures and strip the data out, so a picture that arrives with its payload gone is refused with that explanation — no readable Mesh card data, probably recompressed by a chat app, resend the original inside a .zip. A damaged or cut-short payload, a chip cartridge dropped in by mistake, and a file that is not a PNG at all are each refused with their own specific words — never a silent no-op.
 
 ## Borrowing — automatic, with off switches
 
@@ -61,7 +61,7 @@ Every Mesh request is signed with the borrowing machine's Ed25519 node key and c
 
 ## The ledger and balances
 
-Each machine keeps a small ledger of Mesh work: who, which direction, how long, how it ended — metadata only, never content. The Mesh page's **roster** shows each paired machine's **balance** in seconds lent minus seconds borrowed, alongside its capability line and live status (reachable, lending, busy, idle, unreachable). The roster shows names, capabilities, status, and balances only — a machine's addresses are plumbing for the transport and never appear on any screen. Balances are a record, not a rule: Ring 1 has no give-to-get enforcement. The ledger stays out of GitHub backups unless you tick **Include the Mesh ledger in backups** (off by default); the node keypair never rides a backup either way.
+Each machine keeps a small ledger of Mesh work: who, which direction, how long, how it ended — metadata only, never content. The Mesh page's **roster** shows each paired machine's **balance** in seconds lent minus seconds borrowed, alongside its capability line and live status (reachable, lending, busy, idle, unreachable). The roster shows names, capabilities, status, and balances only — a machine's addresses are plumbing for the transport and never appear on any screen. Balances are a record, not a rule: Ring 1 has no give-to-get enforcement. The ledger stays out of GitHub backups unless you tick **Include the Mesh ledger in backups** (off by default); the node keypair never rides a backup either way. **Mesh pairing cards** join GitHub backups when **Mesh pairing cards** is ticked in the essentials (Settings → GitHub & Backup): a backup carries this machine's own card as a PNG plus one PNG per paired peer, and restoring lands the pictures in `config/mesh/cards/` and re-pairs the peers through the same validation as a hand import — the restoring machine's own identity is never overwritten.
 
 ## Getting there — the dedicated door
 
@@ -69,7 +69,7 @@ Mesh always travels through its **own dedicated TLS listener** on the Mesh port 
 
 ## Troubleshooting
 
-- **"Certificate fingerprint does not match."** The machine that answered is not presenting the certificate on its card — the card is stale, or something else is answering at that address. Re-copy the card from that machine's Mesh page and re-add the peer.
+- **"Certificate fingerprint does not match."** The machine that answered is not presenting the certificate on its card — the card is stale, or something else is answering at that address. Re-download the PNG card from that machine's Mesh page and re-add the peer.
 - **Replies keep saying "answered locally" with a busy / cap / idle note.** The lender is doing its job: it is mid-answer, over its caps for the hour, or not idle yet. The note names which. Wait, or raise the caps on the lender.
 - **"<machine> dropped mid-answer."** The lender went away during a reply — its operator hit Stop lending now, or the machine or its bridge stopped. Your reply was written locally, whole. Check the lender.
 - **A peer shows unreachable.** Its Mesh is off, its bridge is stopped, or the address on its card no longer reaches it. Re-check the card's addresses on the lender itself first.
