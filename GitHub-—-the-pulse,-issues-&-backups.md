@@ -43,7 +43,7 @@ The backup carries **only the essentials** — the things a fresh Navi needs to 
 
 Some things are **never** backed up, on purpose: your chat transcripts and call logs (those are history, not identity), caches and log files, her **hardware profile** (a new machine gets profiled fresh at its own install — an old machine's numbers must never be forced onto it), and her voice model files (big downloads that reinstall themselves; her voice *settings* are backed up).
 
-The essentials checklist in Settings → GitHub & Backup starts with all six essentials ticked. **Soul, Memory, and Settings & config are ticked automatically and stay ticked** — they are what makes an imported Navi her, so every backup carries them. Installed chips, RAG packs, and workflows are yours to choose; untick one of those and it tells you what it means: an import from that backup will no longer be fully ready-to-fly, because the unticked part stays behind.
+The essentials checklist in Settings → GitHub & Backup starts with all eight essentials ticked. **Soul, Memory, and Settings & config are ticked automatically and stay ticked** — they are what makes an imported Navi her, so every backup carries them. Installed chips, RAG packs, and workflows are yours to choose; untick one of those and it tells you what it means: an import from that backup will no longer be fully ready-to-fly, because the unticked part stays behind.
 
 ## When backups happen, and bringing her back
 
