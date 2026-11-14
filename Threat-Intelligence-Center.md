@@ -29,3 +29,13 @@ One node collects; the **digest** (`navi-intel-digest/1` — collector identity,
 ## Deferred beyond v1
 
 OSV.dev on-demand lookups, vendor PSIRT feeds beyond the curated pair, NVD API-key support, installed-package inventory reading, automatic collector election, and any mobile whisper for intel.
+
+### The awareness home — Dashboard, News, CVEs, CTFs, Bounties
+
+The Center's page is the awareness home. It opens on a **Dashboard**: one glance card per family — top news, the newest CVEs, the next CTFs, the bounty programs — each with its **freshness stamp**, each opening its full view. Every family then has its own **tab** carrying as much data as its source gives, and the Center itself keeps the last tab, whole.
+
+**News — the wire.** A bridge-side fetcher pulls a curated set of security news feeds (BleepingComputer, The Hacker News, Krebs on Security, Dark Reading, SecurityWeek, The Record, CISA advisories) plus the CVE sources — **NVD recent** and **CISA KEV additions** — on a 30-minute default interval into a local store. Stories dedupe by link; a story whose text changes after first sighting **updates in place and is marked DEVELOPING**. Retention is 7 days by default and the operator's to set. The wire is **outbound-only**: no accounts, no keys, nothing uploaded. A feed that stops answering is **named on the tab** with its failure, and the headlines it already gave stay up as last-good — never silent emptiness.
+
+**Ask her "what's the sitch."** The wire, the CTF board and the bounty board ride her chat context as one bounded briefing, staleness included. Asked for the situation, she gives the facts first — each with its source and date — and then, clearly separated under **"My take,"** her own assessment: what matters, what is noise, what she would watch. The take is opinion and reads as opinion, never dressed as reporting.
+
+**Reading, in the app.** Tapping a headline tries the **in-app reader** first: the bridge fetches that one article (on demand, nothing prefetched in bulk, and only for links the wire itself is carrying) and extracts a readable view — the story's text, its furniture stripped — presented with the source, the date, and an **Open original** button always present. When extraction cannot honestly produce the article — a paywall, a script-built page, a non-article — the reader says which, and falls back: on desktop the original opens in a **new tab**; on mobile it opens the article proper. A failed extraction is never dressed up as the article.
