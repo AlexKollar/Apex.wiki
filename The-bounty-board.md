@@ -1,0 +1,3 @@
+The bounty board (Threat Intelligence → **Bounties** tab) lists public bug-bounty programs from **ProjectDiscovery's Chaos index** — the public, keyless JSON of public programs, living on the data host at `chaos-data.projectdiscovery.io` — cached locally and re-read every six hours: program name, platform, the program link, whether it **pays bounties**, and its **scope size** in the Chaos dataset.
+
+The index does not state safe-harbor terms, so the cards say exactly that rather than guessing a program's terms. **Disclosed reports** ship as a named empty section: HackerOne's hacktivity has no keyless feed (it needs an account), so the tab says so instead of inventing rows. Navi can speak to bounties in chat from the store, citing the index and its fetch stamp.
