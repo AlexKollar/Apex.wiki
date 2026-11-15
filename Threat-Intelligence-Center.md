@@ -13,7 +13,7 @@ No API key or account is needed — or supported — in v1. A record's identity 
 
 ## Matching — local, declared, labeled
 
-Terms come from three declared places: your **watchlist**, the **Mesh roster** (this node's platform family and paired peers' names), and words from your **cases** (manifests and finding titles). A term equal to a CPE product grades **exact**; a bounded text hit in a title or description grades **keyword**. Matching happens on the machine — the watchlist and inventory are never sent to a feed. v1 does not read installed packages.
+**Matching — declared, local, honest.** The Center matches records against a small, specific profile: the **watchlist** you declare on the page (the software you run), the **Mesh roster** (node names, this machine's platform), and **your cases' registers** — their observables, entity names and tags (since v0.3.0e — Build 2, the values an investigator wrote down, not words scraped from the manifest). A match to a declared product through its CPE identity is an *exact* match; a watch term appearing in a record's text is a *keyword* mention — the queue labels which, because the grades mean different things. Matching happens **on this machine**: the watchlist and the case terms are never sent to a feed. The only outbound traffic is the feed pulls themselves, on vendor-published schedules.
 
 ## Navi's awareness
 
