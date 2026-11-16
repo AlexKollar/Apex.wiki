@@ -1,0 +1,5 @@
+# Changelog — 0.4.8
+
+**v0.4.8e** (Edge, 2026-11-16) — the notifications bell takes its seat at the top of the rail.
+
+- **#247 — the bell stands above Home.** In v0.4.7e the notifications bell was appended to the nav last and rendered at the bottom of the rail, under the version line, on desktop and through DHD. It is now inserted ahead of the menu — a direct child of the nav at the head of the navigation column, above Home, first in the rail after the wordmark and the collapse toggle — with the unread badge riding inside it. Everything else about #242 is unchanged: the bridge-held record and its four producers, Navi's announcements in chat, the "Needs your eyes" panel and Home card, and read state as bridge state end to end. The phone keeps its #242 design — the bell in the top bar, in the same slot at the bar's right end (a scoped stylesheet order keeps it there), never inside the collapsible menu.
