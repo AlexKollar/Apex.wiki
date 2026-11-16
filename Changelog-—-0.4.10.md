@@ -1,0 +1,10 @@
+# Changelog — 0.4.10
+
+Release tag: v0.4.10e — chapter 0.4's tenth Edge build under patch-per-build versioning. The sync-consistency build (#249–#254), from the operator's field round on v0.4.9e.
+
+- **The rail head is an icon pair (#249).** The head of the nav column is the notifications bell and Home side by side, icon-only, badge inside the bell, Home's active state as a filled tile, words on tooltips and aria-labels; collapsed, the pair stacks bell over Home; the phone does not move.
+- **Status pane cleanups (#250).** The orphaned STATUS header and lone green dot are retired — the pane opens on its first real section — and the BOOT section follows Settings, rendering only while boot mode is the startup mode Settings holds.
+- **One main thread across all syncs (#251).** A main arriving from another seat merges into the canonical main by message identity instead of landing as another thread; ghost mains fold in once, receipted; new threads are born only by explicit creation or by a case.
+- **A case and its chat travel together (#252).** A receiving seat never holds a case chat whose case is absent: the chat folds away with the gap named and receipted in the sync record; a later whole set makes the pair whole again.
+- **Deleting a chat really deletes it (#253).** Real locally, and the synced tombstone is a fact at any timestamp — no resurrection from stale seats, stale windows, or revival generations. The main thread still cannot be deleted; a case chat deletes through its case.
+- **Sync shows itself (#254).** The status pane's head is the sync bar — "System Synced" at rest, a phase progress bar (fetch → merge → write, counts only where measurable) while any round runs, stalls and failures named on the bar, and the landing receipt in the operator's terms hanging off it. Material changes are announced by Navi in the main chat from the bridge's record; routine rounds stay quiet.
