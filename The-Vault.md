@@ -21,3 +21,11 @@ The **Vault** is a folder of markdown notes you and Navi share — her desk, ope
 **Her side of the desk** is `Navi's Desk/`: when a conversation produces something worth keeping — a decision, a finding, something you asked her to remember — she files a dated note there and tells you she did; when a vault note informs one of her answers, she names it as a source, the way she names a RAG pack. **Your side** is `Operator/`, and she never edits it silently: she writes there only when you ask her to in chat, and she says what she filed.
 
 **Keeping it.** The vault folder is on the installer's persistence keep-list beside her chips, packs, Soul, and Memory: updates, reinstalls, and `--fresh` installs preserve it. In Settings → GitHub & Backup it is listed with chips and packs as an optional include; Soul, Memory, and Settings stay the always-ticked core.
+
+## On a phone: a list and a reader (v0.5.9e, #279)
+
+At phone widths the Vault is **two states, one column**. The **list** is the entry state: the search pinned at the top, the RECENT chips in their own sideways-scrolling row (the page itself never scrolls sideways), and the note tree as full-width rows under it — the notes are the first content, not a card below a card. Open a note and the **reader** takes the whole view; its **← Notes** button returns to the list with its scroll position and your selection exactly as you left them. The header paragraph rests at a single line — the Docs keep the full text.
+
+**Creating lives behind one New button.** New note, new folder, the daily note and the export all open from the **＋ New** button beside the search, in a floating sheet (tap the shade, the ×, or Escape to close it). The standing create card does not exist at phone widths; on the desktop nothing changes — the card stays where it always was, and the sheet's controls fire the very same acts.
+
+**A formed case document names its elements.** Open one (`cases/<name>.md`) and a strip in the reader lists the dossier elements standing in the case, each with its **Delete** — the Vault door of the element delete (#280): confirm, and the element leaves the dossier, every case, and the Vault formations at once, with the case's custody record keeping the line.
