@@ -29,3 +29,9 @@ At phone widths the Vault is **two states, one column**. The **list** is the ent
 **Creating lives behind one New button.** New note, new folder, the daily note and the export all open from the **＋ New** button beside the search, in a floating sheet (tap the shade, the ×, or Escape to close it). The standing create card does not exist at phone widths; on the desktop nothing changes — the card stays where it always was, and the sheet's controls fire the very same acts.
 
 **A formed case document names its elements.** Open one (`cases/<name>.md`) and a strip in the reader lists the dossier elements standing in the case, each with its **Delete** — the Vault door of the element delete (#280): confirm, and the element leaves the dossier, every case, and the Vault formations at once, with the case's custody record keeping the line.
+
+## Reading first: the viewer, and press-to-edit (v0.5.11e, #284)
+
+A note opens **rendered** — the document as it reads. The old Edit / Split / Preview toggle is gone, and the split view with it: there is no split view anywhere in Apex now. **Press inside the text** and the editor opens on the same words, automatically; the editor autosaves as you type, exactly as it always did, and leaving the note — backing out of the reader, opening another — returns it to its rendered form. The reader's furniture is unchanged: focus mode, the backlinks / outgoing / tags strip, and on a phone the list ↔ reader arrangement with its ← Notes return (the reader now opens in the viewer). A press on a wikilink still follows the link, and a press that ends as a text selection is a read, not an edit.
+
+The same law holds on the app's other markdown editor: the chip and pack **README** documents open rendered, a press inside the text opens their editor, and Save returns the document to its rendered form.
