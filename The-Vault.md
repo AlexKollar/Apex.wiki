@@ -49,3 +49,23 @@ The case's working store is unchanged — the folder of parts under `cases/<slug
 **The migration is the formation sweep.** Nothing is converted by hand: the first time the new build forms the cases — at start-up, and whenever a case changes — every living case re-forms into its one file, and the sweep prunes every formed file no living case claims: the old per-part fragments and the previous generation's shelf files alike. The content is not summarized or dropped; the one file carries every section the fragments held between them.
 
 **Rename, retype, delete.** Rename a case or change its kind and the document moves with it — the old file is pruned, the new one stands under the new name or folder. Delete a case in the Case Manager and its Vault document is deleted through the same tombstoned note-deletion door as any Vault note, so the deletion converges like any other: **if something is gone, it is gone** — the Vault keeps no reference copy of a dead case. (This closes the standing leak where a case's formed document outlived the case itself.) Merge a dossier into another and the merged-away dossier's document is pruned the same way.
+
+## The Cases section
+
+Since v0.6.6e the formed case files stand in a **Cases** section at the **bottom** of the Vault — below every other folder, set apart in the tree by its own divider — grouped by the type shelves #320 established:
+
+```
+Cases/
+  Incident/        <Case Name>.md
+  Investigation/   <Case Name>.md
+  Research/        …
+  Hunt/            …
+  Locate/          …
+  OSINT/           …
+```
+
+**The disk matches the desk**: the address a formed file stands at is the section the Vault view shows it in, and the listing's folder order carries the section last. The working folders (`cases/<slug>/`) are untouched — they were never shelf structure and still are not listed.
+
+## The move
+
+Existing formed files moved in the standing formation sweep: every living case re-formed at its `Cases/<Type>/` address (the document is regenerated from the case, so the move is content-exact by construction), and the prune retired the old addresses through the tombstoned delete door — Sync carries the move as a deletion at the old address plus the document at the new one, and the old address never resurrects. Renames and retypes move the file the same way; deleting a case removes its formed file from its new home, and #320's law stands: if something is gone, it is gone.
