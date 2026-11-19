@@ -58,3 +58,37 @@ Under every Navi reply in a chat that is not a case room stands a **Start a case
 Print-first stands, with the operator's amendment: Navi prints the statement first, and the suggestion itself names its destination. The button under a reply reads **File into this case — as a lead** (or finding, or observable), read deterministically from the reply itself — a bare indicator in a short reply suggests *observable*; a reply reporting what a source says suggests *lead*; the rest suggest *finding*; furniture never guesses *entity* or *event*, which are named by words. The **Start a case from this** offer names its destination the same way. Suggestion, press and receipt all carry the same part, and the receipt names the landing, so a wrong part shows at filing time, not at read-back.
 
 The operator's words govern over every suggestion: *file that as a lead*, *add this to the case as an observable*, *log it as an event* — spoken in the case's own room, the words file the reply they point at, at the named part, through the same composition the tap uses; anywhere else, they file the exchange into the open case at that part. A named place that is **not** a filing part — evidence, tasks, the timeline asked for as a container — is refused **by name**, out loud, with the case's real parts named, and nothing is filed. Nothing is ever silently rerouted to findings. The case file keeps the purity rule: the part is structure — the finding's frontmatter, the register entry's fields — never machinery text in the body.
+
+## Filing has destinations — all nine
+
+A case has nine parts, and every filing door (the tap under a reply, the operator's words, the start-a-case door) lands in any of them:
+
+- **finding** — the settled record (the default);
+- **lead** — a finding-shaped note standing in the findings *as a lead*, unverified on its face;
+- **observable** — the observables register;
+- **entity** — the entities register;
+- **event** — the timeline, under the filing moment, with the given title;
+- **task** — the Tasks register, split: one entry per list item in the reply (marker stripped); a reply with no list is a single task, its first line. Prose around a list is never a task and never dropped — it rides the filing's receipt as the **source note**;
+- **timeline** — the timeline, dated by the date the reply names for the event when it names one, else the filing moment;
+- **evidence** — a **text exhibit**: the reply exactly as written, its custody entry carrying the SHA-256 the bridge computed at filing time, its byte size, and the chat it came from;
+- **report** — the case's report material (`report-entries.md`), appended in filed order; the formed document's Report section draws these entries first, ahead of any drawn export (`report.md`, which stays a generated export and is never a filing's home).
+
+A named place that is not a part — **note**, **register** — is refused by name, out loud, and nothing is filed; the refusal lists the nine parts. Every receipt names the section the filing stands in ("Filed into *Case* — Tasks, 5 entries").
+
+## The destination is sensed
+
+The button under a reply names its destination from the reply's own shape — a deterministic read the page and the bridge share, so the label and the landing can never disagree:
+
+1. a chronological narrative (three or more dated lines) → **timeline**;
+2. a reply carrying its sourcing on its face → **lead** (sourcing outranks list shape: a sourced record's lists are its content);
+3. a list whose items are predominantly indicator data → **observables**; an imperative next-step list → **tasks** (the button names the count);
+4. a bare indicator in a short reply → **observable**;
+5. a short reply whose subject is typed on its face ("X — a vendor", "X is an account") → **entity**;
+6. a reply opening on a date → **event**;
+7. anything else → **finding** — the plain default, never dressed as a confident guess.
+
+**The operator's words govern absolutely.** Name a part — "file that as a lead", "put it on the timeline", "file it as evidence", "add it to the report" — and the filing lands there over any sense, on every door, and the receipt says the part it landed as.
+
+## Headings print once
+
+A filed note keeps the reply's exact words: when a body already opens with its heading (exact match, or the heading with a colon), the writer's own title line is not added above it at filing, and the surfaces that print the heading themselves — the formed document, the report export — open the body after the repeated line, for filings from before v0.6.6e exactly as for new ones, across every part and in dossier documents. A heading recurring later in a body is the author's text and stands. The answer as printed in chat is never altered.
