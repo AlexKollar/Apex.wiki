@@ -92,3 +92,20 @@ Release tag: v0.6.7e — chapter 0.6's eighth build, the field-fix build. Sparta
 - **Per-sensor dashboards + an SSH tab.** Selecting a sensor opens its picture — inventory, top talkers, listeners, gaps, its detections — with an SSH tab riding the seat's shell sessions (operator-opened, own key; a self sensor's shell is Chat's CLI mode). The whole suite is manageable from DHD.
 - **Her marks.** The working glyph — rings, gold flame, gold wings — rides the nav and the view heads and re-skins with themes and both layouts; the ceremonial winged eye stands on sensor pages' heroes.
 - **The nav (#334):** the "Apex | " prefix drops from every group; **Casework** [The Wire promoted to the head, Case Files, The Dossier, Vault] replaces the old Apps label; **Network**, **Navi**, **SIEM**, **Utilities** stand in the ruled order. Display only — keys and routes untouched.
+
+## 0.6.9 — The bench-truth build (Edge, v0.6.9e)
+
+**No product code changes.** v0.6.9e is the shipped v0.6.8e tree with stamps rolled (2026-11-19.41 / seq 41) and this section added. The build exists to resolve the 19 standing failures of the v0.6.8e regression campaign (171/191) honestly: each failure was triaged against the shipped tree first, and the verdict was that none of the 19 was a defect in the shipped product — fifteen suites asserted superseded truths, three legs needed machinery the bench sandbox cannot provide, and two legs' premise had expired by construction. The bench was corrected; the product was not touched.
+
+- **Path pins re-pointed.** headless1, llamaintegrity1, bootorder1, installvoice1 and scopeproof1 read their subject tree through a pre-campaign layout path that no longer resolves; they now read the campaign's extracted candidate, and judge the shipped bootstrap's wiring, helpers and voice bounds in the tree under test.
+- **Stamp pins rolled.** shellpty1, selftalk1, stampmarks1 and noteseq1 pin the candidate's stamps per build; rolled to .41 / seq 41, labels and comparisons together.
+- **fedichatui1** asserts the room facts and settings on the surface that carries them since the #270 rework — the floating About & settings window — instead of the chat surface that no longer holds them.
+- **casefiling1's #266 legs** assert the current truth: the grounding flag rides the receipt with values named, and the filed note stays pure — the same truth casepurity1 proves.
+- **presencepool1 / safestatus1** assert the canned pool at its grown size (38 lines; 40 joined) — the growth presencepool2 pins.
+- **rooms1's** vanishing leg sleeps past the prune's whole-second boundary (2.6s); the assertion is unchanged.
+- **migrate12's** adoption leg dresses its job in the staged candidate's real identity, so the helper's adoption gate is exercised against the truth.
+- **applyboot1's** feed and stamp pins name reality (feed sequence 41; golden .40; candidate .41), and its cleanup kills its own driver.
+- **relaunch2's** convict-helper and packaging-script addresses are re-pointed for the campaign layout; its stamp expectations rolled in one consistent pass.
+- **settings11's** verbatim-guard pin is re-pointed for the campaign layout's depth.
+- **Environmental stand-downs, named in-suite:** scopeproof1 (a private systemd --user bus that cannot be raised under load — 11 legs not judged, counted separately; the full proof judged green standalone), sudo1 (no bench user in this sandbox — 10 checks not judged), updaterfix1 (a per-leg port preflight; an unreapable foreign holder stands the leg down).
+- **Retired:** applybench1's two golden-control legs — their premise (a pre-#271 golden installer) expired by construction; counted as retired, not passed.
