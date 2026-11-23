@@ -1,5 +1,75 @@
 # Changelog — 0.7.0
 
+## 0.7.16
+
+Release tag: v0.7.16e — the QA line's seventeenth
+build: the remedy round. Both of its parts were born
+in the .15e field sitting, minutes after that build
+was pulled. The phone War Room, refined by #454,
+turned out to have no send path at all: the Post
+button was gone by ruling, and the soft keyboard's
+return inserted a newline instead of sending — the
+operator's draft sat unsent in his own screenshot.
+And the Spellbook, newly seated in its line, proved
+to permit a sideways pan that left its panel clipped.
+The operator ruled both remedies himself: the
+keyboard's return key sends, and the panel's
+horizontal axis locks. The campaign law from #453's
+scar stands over the whole round: the candidate runs
+the bridge's own installer self-check and prints
+SELF-CHECK OK, and every version witness agrees —
+this build's stamps are .82 / 82 and the epoch does
+not move: 1795222078 stays v0.6.12e's publish moment,
+and no ceremony may re-stamp it. Board: #456 moves to
+Ready with this build; #454 already stands in Ready
+from the .15e ceremony and does not move again. Both
+issues stay open for their field halves — a message
+sent from the operator's phone, and the panel judged
+on the same glass.
+
+### What shipped
+
+- #454 — the phone room learns to send. The ruling
+  stands exactly as made in .15e: no Post button, no
+  Address Navi tick, @Navi in the words is the
+  address. What was missing is the road: on a phone,
+  the return key never reaches the page as a keydown
+  it can refuse — the platform delivers it to the
+  textarea as a beforeinput insertLineBreak, and the
+  newline is the only answer. The composer now
+  intercepts the return where the phone delivers it
+  (on the phone shape only — the one shape with no
+  Post button to fall back on) and sends; the
+  textarea carries enterkeyhint="send", naming the
+  key for what it does. The desktop keeps its shipped
+  roads untouched: Enter sends by keydown,
+  Shift+Enter keeps the newline. The accepted cost
+  was named by the operator when he ruled: multi-line
+  room posts from the phone. And the bench law from
+  the field fail stands in the campaign: the fix is
+  proven under soft-keyboard conditions — the return
+  delivered the way a phone delivers it, the message
+  asserted on the wire — and the layout probe asserts
+  a working send affordance at phone width, not
+  merely the button's absence. A desktop
+  synthetic-keydown pass does not satisfy the gate.
+- #456 — the Spellbook panel's horizontal axis
+  locks. At rest the panel fit its width; the defect
+  was that it could be dragged sideways at all —
+  overflow-y:auto had silently made the horizontal
+  axis scrollable too, and one rigid child (a long
+  call standing in its pill, unshrinkable) held a row
+  wider than the box, so a sideways pan left the
+  search field, the headers and the call pills
+  clipped at the panel's left edge. The axis is now
+  hidden on the panel and the pill may shrink and
+  wrap: the content fits the box it lives in, there
+  is nothing to pan into, and the panel stays at its
+  resting fit. The vertical scroll — the list is
+  longer than the box — is untouched, and so are the
+  book's contents, its registry, and its button's
+  seat in the mode-pills line.
+
 ## 0.7.15
 
 Release tag: v0.7.15e — the QA line's sixteenth build:
