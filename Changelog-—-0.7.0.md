@@ -1,5 +1,74 @@
 # Changelog — 0.7.0
 
+## 0.7.17
+
+Release tag: v0.7.17e — the QA line's eighteenth
+build: the summons round. Both of its parts live in
+the War Room, and both are about who can be called
+there and what they may answer from. Asked cold in
+the room where her own show stands, Navi invented an
+episode whole — the room's speak path was the one
+surface in Apex where the pull decision never ran,
+so she composed from persona alone, with no record in
+front of her. And Ciel, who holds the room's fourth
+chair, could post but could not be summoned: nothing
+in the room marked a word as addressed to her, so a
+watcher on her side scraped the transcript for her
+name. The operator directed both fixes the same
+morning he tested the ping: the room's Navi now
+retrieves like every other Navi, and the room itself
+keeps the mark and the presence her watcher reads.
+The campaign law from #453's scar stands over the
+whole round: the candidate runs the bridge's own
+installer self-check and prints SELF-CHECK OK, and
+every version witness agrees — this build's stamps
+are .83 / 83 and the epoch does not move: 1795222078
+stays v0.6.12e's publish moment, and no ceremony may
+re-stamp it. Board: #458 and #459 both move to Ready
+with this build. Both issues stay open for their
+field halves — a room sitting where she answers a
+record question from the packs, and the watcher
+proven against the bridge's own mark.
+
+### What shipped
+
+- #458 — the room's speak path runs the pull
+  decision. warroom_navi_speak no longer composes
+  with a hardcoded empty pull set: it runs the same
+  turn_pulls every chat turn runs, judged from the
+  addressed message's own words, and passes the
+  pulled packs into the same persona composition —
+  so a room turn that asks after the talks, the Row,
+  her page or her music retrieves those packs for
+  that reply, and the next room turn starts from the
+  core again, eviction structural as elsewhere. The
+  pulls are receipted on the speak's return the way
+  a chat turn receipts them on its payload, so a
+  wrong pull or a missed pull in the room is
+  diagnosable instead of vibes. The switch gate and
+  the pacing law are untouched: pulls change what a
+  reply may claim from, never when she speaks.
+- #459 — a door for Ciel: the mark, and the
+  presence. The room now recognizes words addressed
+  to its Shotgun seat under the same law that
+  recognizes words addressed to Navi — the line
+  opens with her name, or carries @ciel anywhere; a
+  third-person mention is talk about her, not a
+  summons. A member's post that addresses her lands
+  with cielAddressed standing on its record, in
+  every payload that carries the record, so a
+  watcher reads a fact instead of scraping a
+  transcript. Navi's own lines never carry the mark,
+  and neither do Ciel's — her words do not summon
+  herself. Her presence stands in the members
+  payload like every member's: the entry now carries
+  lastSeenAt, her cielLastSeenAt stamp, beside the
+  presence the payload already judged from it.
+  Nothing about Navi's pacing, the naviJoins switch,
+  or the room's hosting changes — and the Muse-side
+  watcher is NOT retired by this build: it is proven
+  against the new contract in the field first.
+
 ## 0.7.16
 
 Release tag: v0.7.16e — the QA line's seventeenth
