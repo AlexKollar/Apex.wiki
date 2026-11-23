@@ -1,5 +1,79 @@
 # Changelog — 0.7.0
 
+## 0.7.12
+
+Release tag: v0.7.12e — the QA line's thirteenth build:
+the updater-integrity build. Its headline is #434, the
+three defects the NeoArcadia v0.7.9e pull exposed; its
+second act is #400, the clear regression v0.7.10e
+introduced and the field caught on both seats; five
+riders ride by the operator's rulings. The rotation's
+epoch does not move: 1795222078 stays v0.6.12e's publish
+moment, and no ceremony may re-stamp it. Board: #434,
+#400, #391, #422, #423, #425 and #420 move to Ready with
+this build (#444 is the same line as #420, named there);
+the issues stay open for their field halves — above
+all #363's rollback proof, whose bake-side preparation
+this build completes.
+
+### What shipped
+
+- #434 — the updater meets the seat as it stands.
+  (1) Bridge identification at the restart step covers
+  the orphaned chain: a bridge is judged by the tree it
+  runs from — the install's own, an ORPHAN (a sibling
+  tree of the same seat: the rollback park, a stage, a
+  failed tree), foreign, or not-a-bridge. An orphan is
+  named in the helper's log AND in the apply record the
+  panel reads, and cleared with prejudice — replaced,
+  never silently adopted; a foreign bridge is reported
+  and never touched. (2) The installer enforces that
+  the promotion target is never a swap slot: a target
+  naming .apex-prev / a stage / a carry / a failed tree
+  is retargeted to the one bridge-carrying seat sibling,
+  named out loud, or refused by name when ambiguous.
+  (3) bridge.pid is written by the bridge that actually
+  binds the port: the claim moved from before the bind
+  loop to the bind itself (the one pre-bind claim left
+  is the takeover signal to an older answering bridge).
+  A bridge that never binds writes nothing.
+- #400 — the clear holds again. v0.7.10e's whole-set
+  rewrite gated the main chat's write on the message
+  key, which never sees clearedAt: a PURE clear — an
+  empty record carrying only a newer epoch — merged to
+  the stored lines exactly, compared "kept", and never
+  wrote, so the next sync resurrected the thread on
+  both seats. An epoch that outruns the stored record
+  now forces the write on its own word, in the main
+  branch and in the per-record verdict path alike, and
+  the clear filter retires the pre-clear lines. The
+  converge bench carries the pure-clear leg.
+- #391 — the ENGINE pill leaves the Status rail (the
+  operator's ruling: the information is implied).
+  Engine truth stands on the Doors dash's seat cards;
+  the bridge's live engine payload is unchanged.
+- #422 — the FediNet line's not-yet-checked state
+  renders dim, not the theme's amber — which in the
+  Nocturne theme is a hot pink, so a healthy seat wore
+  an alarm color. Green stays healthy, amber stays the
+  stale-roster warning, red is reserved for down.
+- #423 — the composer sits inset: its bleed stops
+  ~10px short of the frame's edges on both sides,
+  desktop and phone alike.
+- #425 — a bracketed history timestamp cited mid-reply
+  ("[05:26]") never renders: the citation strip joins
+  the leading-stamp strip at the reply doors, the
+  payload door, the War Room speak door, and the
+  history re-read door. Bracketed text outside the
+  stamp family stands.
+- #420 — fleet sub-tasks answer again. The generate /
+  lookup runner unpacked llamafile_chat's bare reply
+  as a 2-tuple, so every sub-task raised after a
+  successful generation (and a two-character reply
+  silently returned its first character). The .11e
+  audit filed the identical line as #444; one fix
+  closes both.
+
 ## 0.7.11
 
 Release tag: v0.7.11e — the QA line's twelfth build: a single-issue hotfix carrying #442 to every node, on the operator's ruling "Patch it. before the other stuff." One amendment rides by the operator's later ruling ("Fold it."): #443, the War Room speak path's own tuple-unpack, folded in the same round (below). The #434 updater chunk renumbers to v0.7.12e by the same ruling. The rotation's epoch does not move: 1795222078 stays v0.6.12e's publish moment, and no ceremony may re-stamp it. Board: #442 and #443 move to Ready with this build; the issues stay open for the War Room's field half — the first real four-way sitting, which this fix unblocks on the nodes that had not yet pulled the patched bridge.
