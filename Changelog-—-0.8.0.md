@@ -1,5 +1,94 @@
 # Changelog — 0.8.0
 
+## 0.8.2
+
+Release tag: v0.8.2e — Chapter 0.8's second
+build: deletions actually delete. The operator
+reported both halves from the field on the same
+morning — remove a pulse and it syncs back; delete
+a vault item and it comes back too — and ruled the
+pair baked and shipped together. The two defects
+are one doctrine read from two stores: a deletion
+is a write, and a write the synced record cannot
+represent can never win. The pulse merge carried
+no tombstone at all — its own comment admitted it —
+so a removal was the one write with no
+representation, and every seat still holding the
+watch re-dealt it on the next round. The vault's
+delete side was honest — it tombstoned — but the
+GitHub-backup restore never consulted the set, and
+re-dealt a deleted note whole from any backup that
+still held it. This build gives the pulse store its
+tombstones, teaches the restore to judge by them,
+carries the tombstone set on the backup itself, and
+makes every judgment — strike, refusal, and the
+rare honest resurrection by a newer act — a named
+line in the sync summary instead of a silence. The
+campaign law from #453's scar stands over the
+round: the candidate runs the bridge's own
+installer self-check and prints SELF-CHECK OK,
+every version witness agrees — this build's stamps
+are .86 / 86 — and the shipped v0.8.1e tree stands
+as the healthy control, failing the new benches
+exactly where the field did. The epoch does not
+move: 1795222078 stays v0.6.12e's publish moment,
+and no ceremony may re-stamp it. Board: #461 and
+#467 move to Ready with this build. Both issues
+stay open for their field halves — a removal made
+on one seat staying removed after real syncs, and
+a vault delete surviving a real backup restore.
+
+### What shipped
+
+- #461 — Pulse removals actually remove. The pulse
+  store gains a tombstone set — {watch id: removal
+  epoch}, a citizen of `pulse.json` itself, so it
+  rides the sync set with no new transport —
+  recorded by `pulse_remove` in the same act that
+  deletes, unioned by `_sync_apply_pulse` (newest
+  removal wins) and pruned on the sync tombstones'
+  90-day law. The unioned set judges both
+  directions: a local watch a tombstone covers is
+  struck, its batches with it; an incoming watch a
+  tombstone covers is refused; a removed watch's
+  batches are refused on their own stamps. The race
+  is judged against the watch's `updatedAt` — a
+  genuinely newer edit beats the removal, the
+  tombstone drops, and the watch returns as an act.
+  Every judgment is named in the sync summary
+  (`pulseRemoved`, `pulseRefused`,
+  `pulseResurrected`); nothing about a removal is
+  silent anymore. Re-creating a removed topic
+  stands, as it should: absence in a set is not a
+  deletion, and a fresh watch is a new act.
+- #467 — Deleted vault items actually delete, on
+  every transport. The GitHub-backup restore leg
+  in `github_apply_import` now consults the vault
+  tombstone set — and the cases set for
+  `cases/<slug>/…` paths — before it writes a
+  single file: a tombstoned path is refused, by
+  name, in the returned `vaultRefused` list and in
+  the restore result text. The tombstones ride the
+  backup itself: a backup with the Vault ticked
+  carries `sync/tombstones.json`, the fetch admits
+  it, and an import merges it into the local set
+  before the vault leg judges — a delete recorded
+  on the seat that wrote the backup is honored on
+  the seat restoring it. On the Mesh side the
+  machinery already vetoed; now it speaks:
+  `_sync_apply_cases`' veto records its refusals
+  in `vaultRefused` and its newer-edit
+  resurrections in `vaultResurrected`, the
+  whole-case tombstone skip names the case, and a
+  local newer-work win in the tombstone phase is
+  named too. A genuinely newer edit of a deleted
+  path returns as an act, named; an older one is
+  refused. The #163 law stands untouched — a
+  backup's stored bytes are never reached into;
+  the refusal happens at restore, on the restoring
+  seat — and the fedinets/chats/cases tombstone
+  behavior is exactly as it was.
+
 ## 0.8.1
 
 Release tag: v0.8.1e — Chapter 0.8's first
