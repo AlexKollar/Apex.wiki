@@ -1,5 +1,74 @@
 # Changelog — 0.7.0
 
+## 0.7.15
+
+Release tag: v0.7.15e — the QA line's sixteenth build:
+the stamp round. Its headline is #453, born in the
+.14e field an hour after that build shipped: the
+operator pulled .14e and the install rolled itself
+back — the new tree's self-check refused it, because
+one of the version witnesses disagreed with the rest.
+Two riders ride, both from the same morning's field
+sitting in the room .14e had just repaired: #454, the
+War Room composer's refinement on the phone; and
+#430's field half, reopened in the same sitting —
+the Spellbook still owed its ruled seat. The
+rotation's epoch does not move: 1795222078 stays
+v0.6.12e's publish moment, and no ceremony may
+re-stamp it. Board: #453, #454 and #430 move to Ready
+with this build; the issues stay open for their field
+halves — the pulls on NeoArcadia and neondrip, the
+room judged on a real phone, the book in its line.
+
+### What shipped
+
+- #453 — every witness names the same build. The
+  .14e bake stamped the VERSION file, the config's
+  road and the build stamps, but the bridge's own
+  baked-in version constant still read 0.7.13 — so
+  on the operator's pull, the promoted tree's
+  self-check compared its witnesses, found its own
+  bridge disagreeing, and rolled the install back
+  whole. The checker did its job; the bake had not.
+  This build stamps the constant with the rest —
+  version file, bridge constant, build stamps and
+  sequence all move together — and the campaign that
+  proves it is part of the fix: the candidate tree,
+  assembled the way the installer assembles it, runs
+  the bridge's own installer self-check and prints
+  its verdict, an automated assertion walks every
+  version witness and requires them to agree, and
+  the shipped .14e tree stands as the control,
+  failing both gates in exactly the shipped shape.
+  A bake whose witnesses disagree cannot freeze
+  again in silence.
+- #454 — the room's composer, refined on the phone.
+  The burger leaves the top of the window and stands
+  in the composer itself, at the chat bar's right
+  end; the tray it opens now anchors to the RIGHT,
+  opening from the burger's new home. The Post button
+  is gone — Enter sends, as it already did. The
+  Address Navi tick is gone — @Navi in the words is
+  the address, the shape the field proved in the
+  sitting that filed this. The composer's hint
+  carries the operator's words: "@Navi Enter Sends."
+  rides the standing placeholder. In the tray, the
+  Members section stands as a dropdown — a header
+  row, the cards only while it is open. The desktop
+  composition is untouched: its topbar, its Post
+  button and its tick stand exactly as shipped.
+- #430 — the Spellbook takes its ruled seat. The
+  field half reopened in the .14e sitting: the book
+  still rode in Navi's chat composer row, beside the
+  burger — present, but not where it was left. It
+  now stands in the mode-pills line under the
+  composer, the same line as the CLI | Navi pills,
+  at that line's right end only — one neat line,
+  mode on the left, the book on the right. The book
+  itself is untouched: same registry, same panel,
+  same opening — only where its button stands
+  changed.
+
 ## 0.7.14
 
 Release tag: v0.7.14e — the QA line's fifteenth build:
