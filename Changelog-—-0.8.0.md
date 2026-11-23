@@ -1,5 +1,85 @@
 # Changelog — 0.8.0
 
+## 0.8.3
+
+Release tag: v0.8.3e — Chapter 0.8's third
+build: the War Room takes one face. The operator
+looked at the room on his phone and on his
+desktop and ruled the desktop should wear the
+mobile look — "let the War room on desktop have
+the same look as mobile." Since the second
+sitting (#445) the room has rendered two faces:
+on the desktop the members stood as an
+always-open card grid, the chats bar and her
+switch stood in the column, and the composer
+carried a Post button and an Address Navi tick;
+on the phone the window was the transcript and
+the composer alone, the burger riding inside the
+bar, everything else — the members behind a
+dropdown, the chats, the switch — living in the
+tray. Two faces meant every change to the room's
+shape had to be made and proven twice, and the
+field's hardest lessons (#451's frozen frame,
+#454's no-send phone) were all learned on the
+phone face the operator actually lives in. This
+build retires the desktop face: one render path
+at every width, the phone-only CSS promoted out
+of the max-width block, the tray anchored right
+everywhere, and the desktop-first rule reversed
+for this one view by the operator's explicit
+word. The carried laws stand guard over the
+unification — #454's soft-keyboard send still
+intercepted where the phone delivers it, a
+hardware keyboard keeping its shipped roads
+(Enter sends, Shift+Enter keeps the newline,
+the interception never standing where it would
+eat that newline), #456's locked axis untouched,
+and her switch keeping its gate whole in its
+tray home. The campaign law from #453's scar
+stands over the round: the candidate runs the
+bridge's own installer self-check and prints
+SELF-CHECK OK, every version witness agrees —
+this build's stamps are .87 / 87 — and the
+shipped v0.8.2e tree stands as the healthy
+control, failing the new one-face benches
+exactly where its desktop still wears the old
+face. The epoch does not move: 1795222078 stays
+v0.6.12e's publish moment, and no ceremony may
+re-stamp it. Board: #470 moves to Ready with
+this build. The issue stays open for its field
+half — the room's new face on the operator's
+real desktop seat after the pull.
+
+### What shipped
+
+- #470 — War Room: desktop takes the mobile
+  look. renderWarRoom and warRoomTrayHtml no
+  longer branch on width: at every width the
+  column is the transcript and the composer
+  card, the composer is the phone shape (the
+  bar row — a textarea naming its return key
+  "send" under the "@Navi Enter Sends." hint,
+  the burger at the bar's right end), and the
+  tray carries the members behind their
+  dropdown, the chats sub menu, and the
+  naviJoins switch card. The @ offer and any
+  refusal ride inside the composer card. The
+  phone-only CSS is promoted into the base
+  sheet — the tray button stands, the tray
+  anchors right — the max-width block keeps
+  only the Spellbook panel's phone rule, and
+  the retired desktop rules (the topbar, the
+  members grid) leave the sheet. Retired with
+  the desktop face: the column members grid,
+  the column chats bar, the column switch
+  card, the Post button, and the Address Navi
+  tick — @Navi in the words is the address at
+  every width now. Untouched, by the build's
+  own constraints: the soft-keyboard
+  interception (#454), the Spellbook's locked
+  axis (#456), the switch's markup and gate
+  law, and every other view in the app.
+
 ## 0.8.2
 
 Release tag: v0.8.2e — Chapter 0.8's second
