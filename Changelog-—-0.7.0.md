@@ -1,5 +1,86 @@
 # Changelog — 0.7.0
 
+## 0.7.14
+
+Release tag: v0.7.14e — the QA line's fifteenth build:
+the field round. Its headline is #451, the War Room's
+own field defect from the pulled .13e — on the phone
+the room rendered frozen (no scroll, no composer, no
+switch), and the operator's correction an hour later
+widened it: the same frozen shape stood on the desktop
+too. Two riders ride, both born in the same morning's
+field: #448, Seraph repeating herself into the chat;
+and #449, Navi's French voice for the app itself. The
+rotation's epoch does not move: 1795222078 stays
+v0.6.12e's publish moment, and no ceremony may
+re-stamp it. Board: #451, #448 and #449 move to Ready
+with this build; the issues stay open for their field
+halves — the room on a real phone and a real desktop,
+Seraph watched over days, the French voice heard in
+the app.
+
+### What shipped
+
+- #451 — the room fits its frame, on both surfaces.
+  The root cause stood in the stylesheet, not the
+  room: the transcript is a card, and the card squash
+  guard (main .card, #79) outranks a lone class — so
+  the transcript's own flex rule never applied, at any
+  width. The one card that must shrink kept its full
+  content height; the record filled the window and
+  the switch card and composer stood below the frame,
+  unreached and unscrollable. (FediChat's log never
+  froze for the mirror reason: #fc-log is ID-ruled and
+  outranks the guard.) The transcript now carries its
+  flex at ID weight, the same weight #fc-log stands
+  on. On the phone, the room and FediChat also take
+  the structural bound Chat has stood on since Build
+  10: while either room is up, the frame takes the
+  viewport's height exactly and the view flexes in
+  what remains, instead of a calc that never reckoned
+  the presence bar. And the phone room is restructured
+  to the operator's ruling: three elements in the main
+  window — the chat, the chat bar, and the burger
+  beside the chat. The user list, the chats sub menu
+  (switch / new / archive / delete) and the naviJoins
+  switch card all live in the burger's tray; the
+  switch's law is unchanged in its new home. Desktop
+  composition is untouched: members row up top, chats
+  bar, switch card in the column — it just fits its
+  frame now.
+- #448 — Seraph says a thing once. Her chat word is
+  judged by the FINDING now, not by a detection
+  record's birth: a finding is its kind + destination
+  + cadence class, and a spoken-findings ledger on
+  the seat remembers what she has said. A finding
+  gets its first word once; while it persists
+  unchanged, later presentations are counted, not
+  posted; she speaks again only when the finding
+  changes (a new identity) or, after an hour of
+  persistence, as one aggregated line — "still seeing
+  it — N times since HH:MM". A finding absent longer
+  than that interval earns a fresh first word when it
+  returns. The tray records are untouched, and the
+  detection itself was not retuned — this build is
+  the repetition, not the detection.
+- #449 — Navi can speak French in her own house. The
+  bridge derived Kokoro's pipeline language as
+  British-if-the-voice-starts-with-b, American
+  otherwise — a rule that would have forced the
+  French voice through the American phonemizer. The
+  language is now the voice's own first letter (a
+  Kokoro voice id is language-prefixed), and the
+  pipeline cache is keyed by language, so switching
+  voices across languages builds — and keeps — the
+  right pipeline for each. Voice discovery always
+  offers ff_siwis (the catalog's French female) when
+  the engine is installed: the disk scan alone never
+  surfaced her on a seat that already speaks. The
+  picker's fallback list gains her too. The default
+  stays Isabella, and no seat's voice is moved by
+  this build — French is selectable and correct,
+  never forced.
+
 ## 0.7.13
 
 Release tag: v0.7.13e — the QA line's fourteenth build:
