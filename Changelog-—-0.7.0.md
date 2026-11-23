@@ -1,5 +1,67 @@
 # Changelog — 0.7.0
 
+## 0.7.13
+
+Release tag: v0.7.13e — the QA line's fourteenth build:
+the War Room's second sitting. Its headline is #445 —
+the room attaches to its host (the operator's ruling
+from the first sitting's field behavior: his laptop's
+room was a solo chat with a local Navi, forked from the
+real room), one Navi of record answers whoever asks,
+the room grows named chats and a clear that holds, and
+the room's face becomes a chat surface in the FediChat
+shape with the phone as a primary surface. One rider
+rides: #430's placement amendment — the Spellbook
+moves under the burger menu in the chatbar, into the
+lower-right corner of Navi's chat. The rotation's
+epoch does not move: 1795222078 stays v0.6.12e's publish
+moment, and no ceremony may re-stamp it. Board: #445
+and #430 move to Ready with this build; the issues
+stay open for their field halves — the four-chair
+sitting itself, with Elric bound into the hosted room.
+
+### What shipped
+
+- #445 — the room attaches to its host. Home is a
+  gateway fact now: a node that founded its fedinet (or
+  whose node id is its gateway id) hosts the room; a
+  fedinet member never does — the old Shotgun test read
+  an account fact, and the operator's accounts sync to
+  every seat he owns, so his laptop claimed home and
+  forked the room. Seats hold no room record at all:
+  reads, posts, chat changes and the naviJoins flip
+  relay through the mesh door to the host, the host's
+  record is what renders, and a dark door serves an
+  honest empty — no cache, no outbox. The door's
+  membership grows one chair: a node of the operator's
+  own household (a roster record naming the same
+  operator) posts as the operator; Elric's chair and
+  the refusal of every other node stand as they were.
+  The host's Navi is the room's one Navi of record.
+- #445 — the room's second-sitting shape. Named chats
+  under one room (new / archive / unarchive / delete;
+  the room always keeps one), a chats bar to stand in
+  them, /clear + /cls under the chats' clear law (the
+  buffer empties, the clearing stands on the record,
+  and a post written against a since-cleared epoch is
+  dropped by name), an @ offer in the composer and
+  mentions lit in the stream, and a chatroom face in
+  the FediChat pattern (#270): the stream flows in a
+  height-bound frame, the composer docked at its foot,
+  Enter posts, the members row up top on desktop, and
+  on a phone the members and chats in the tray at the
+  upper left. A pre-v2 room store migrates on first
+  load — the flat transcript becomes the Main chat,
+  outbox lines that never landed join it.
+- #430 (placement amendment) — the Spellbook moves
+  under the burger menu in the chatbar: its shade and
+  panel anchor to the Chat view itself, the panel
+  snuggled into the chat's lower-right corner on
+  mobile, desktop and web alike — the dead space under
+  the burger in the operator's field screenshot.
+  Placement only; the registry, cards and search are
+  untouched.
+
 ## 0.7.12
 
 Release tag: v0.7.12e — the QA line's thirteenth build:
