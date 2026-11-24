@@ -1,5 +1,73 @@
 # Changelog — 0.8.0
 
+## 0.8.4
+
+Release tag: v0.8.4e — Chapter 0.8's fourth
+build, the house-training round: Seraph gets
+her mute button, the bell's Clear finally
+obliterates (and the badge stays at 0), the
+DHD door's TLS wedge is fixed at the root,
+and a deletion that must stay deleted now
+leaves the backup too — four field defects
+from one morning's use, each fixed where
+the field found it.
+
+- #465 — A mute button for Seraph. Her
+  voice is now one bridge-held switch on
+  her console: while muted she makes no
+  chat announcement — not the first word,
+  not the hourly aggregate — and no bell
+  record of hers stands or is born. Her
+  eyes stay open: detection, her store,
+  her console, and the notice ledger's
+  memory all run whole, so unmuting
+  resumes from new material only and the
+  backlog never bursts. The switch is
+  held to the full gate — UI flip, bridge
+  state, and reload agree; a save the
+  bridge cannot make is a named refusal
+  on the same card, and the state
+  survives a bridge restart.
+- #463 — The bell's Clear obliterates.
+  Clear deletes the standing records
+  outright — never marks, never hides —
+  and leaves a durable clear mark for
+  each record that stood and each item
+  the producers still want. The reconcile
+  consults the marks before any birth:
+  cleared material is not re-served,
+  while genuinely new material (a new
+  occurrence, a count that grew, a fact
+  that changed) returns fresh and earns
+  its word. The badge reads 0 and stays
+  0 across reconcile cycles and bridge
+  restarts.
+- #469 — The DHD door's wedge, at the
+  root. The TLS listener was wrapped
+  whole, so every handshake ran inside
+  the accept loop itself, unbounded,
+  behind a five-deep listen queue: one
+  stuck connection parked the door. The
+  door's server now accepts raw sockets
+  and wraps each connection under a
+  bounded wait — a stalled handshake
+  dies alone, the queue stands at 128,
+  and the door keeps answering while
+  stuck connections are reaped.
+- #472 — Deletion integrity, part two.
+  Deleting a formed dossier's shelf file
+  now retires its RECORD in the same act,
+  on every road into the delete, so the
+  file does not re-form at the next
+  start; formation itself never prints
+  over a standing vault tombstone; and
+  the backup's deletion leg is real at
+  last — Quick Sync's push and the
+  managed backup DELETE tombstoned
+  vault/cases paths from the backup
+  repo's HEAD in the same run, judged by
+  the tombstone set, never by absence.
+
 ## 0.8.3
 
 Release tag: v0.8.3e — Chapter 0.8's third
