@@ -1,5 +1,177 @@
 # Changelog — 0.8.0
 
+## 0.8.5
+
+Release tag: v0.8.5e — Chapter 0.8's fifth
+build, the War Room's first-night round:
+the federation door learns to answer, seats
+stop impersonating the operator, the room
+stops flashing and keeps its one face, and
+room-Navi runs the pull decision before she
+speaks — plus the release/apply trio (tags
+that point at the released code, an Apply
+that names or spares the runtime it moves,
+an Apply that hands the bridge back to its
+systemd unit) and the podcast player's
+episode-identity fix.
+
+- #474 — The War Room federation door
+  answers. mesh_handle_warroom passed the
+  parsed dict to _fed_roster_auth, which
+  expects the raw signed body and died on
+  .decode() — every non-home knock was
+  refused bad-request before membership was
+  ever checked. The door now passes the
+  body, like the other two callers: a
+  properly signed member knock reaches the
+  roster check, and a knock with no or an
+  invalid signature answers unauthorized,
+  never bad-request.
+
+- #480 — A seat that matches nothing
+  refuses by name. A War Room post carrying
+  a seat credential (a navi_seat cookie, a
+  door cookie) that matches no seat session
+  and no door device is refused with a
+  named error and nothing is posted — it
+  no longer falls through to the operator
+  and lands under his name. A request
+  carrying no seat claim keeps the standing
+  operator default, and matched seats
+  (the operator's own session, a seat
+  session, a door device) post as
+  themselves, exactly as before.
+
+- #479 — The War Room stops flashing. The
+  20-second refresh ended every fetch with
+  a full render(), replaying the view's
+  entrance animation on a steady beat and
+  rebuilding the composer under the
+  operator's hands. The tick now compares
+  the room's standing surfaces by key and
+  paints incrementally: the transcript's
+  lines are repainted in place with scroll
+  preserved (pinned to the foot only when
+  it already stood there), the tray's
+  members and presence repaint in place
+  while it stands open, the composer is
+  never rebuilt — its half-typed text,
+  focus and caret are untouched — and a
+  tick that changes nothing repaints
+  nothing. Structural changes (another
+  chat, the door's state) still take the
+  full render, from the actions that cause
+  them.
+
+- #470 — The room's one face, held to the
+  gate. The desktop face is the phone face
+  at every width (v0.8.3e's unification,
+  re-benched whole at desktop width), and
+  the naviJoins switch — which lives in
+  the tray at every width now — gets the
+  full switch gate: the flip posts the
+  want and the card re-renders from the
+  response, a refusal names itself on the
+  same card, a reload agrees with the
+  bridge's stored state, and a flip
+  already in flight owns the switch (a
+  second, adversarial flip against the
+  unanswered state is a no-op, so the
+  switch can never land somewhere the
+  operator did not choose).
+
+- #458 — Room-Navi pulls the show's
+  record. The room's speak path has run
+  the pull decision since v0.7.17e, but
+  the decision had no pack for the show
+  itself: asked where From The Night Shift
+  stands, she could pull the talks and the
+  Row's record and still have no episode
+  in front of her. The decision now pulls
+  the show's record on a show question —
+  the podcast feed the bridge already
+  follows, shaped as a brief (the show's
+  shape, the latest episode's title, date
+  and topics, its provenance named; the
+  absence named, with the invention door
+  closed in words, when the feed cannot
+  stand). Persona-only questions stay
+  persona-only, and what a turn pulled is
+  evicted when the reply lands, as
+  everywhere.
+
+- #477 — Release tags point at the
+  released code. The candidate tree's
+  identity — its version and build stamps
+  and a digest of its manifest — is
+  recorded in the build's manifest at bake
+  time, and the packaging path gains a
+  verification step that fails loudly when
+  a tag's tree does not match the release
+  it names (VERSION and BRIDGE_BUILD at
+  the tag must equal the manifest's). The
+  ceremony for this release carries the
+  exact tag procedure, so v0.8.5e's tag is
+  the first correct one since v0.6.19e.
+  The old tags are not retro-fixed.
+
+- #476 — Apply names or spares the
+  runtime it moves. The installer's
+  profiling block preserves a standing
+  runtime that disagrees with the profile
+  it rode with — the operator's hand on
+  the config — and logs the preservation;
+  a clean auto seat re-derives as ever,
+  and a manual override is never
+  re-derived. The apply helper reads the
+  seat's runtime before the installer
+  runs and names any move on the Apply
+  result itself (runtimeChanged, with a
+  sentence: what it was, what it became).
+  And the auto profile's thread pick on
+  4–7 cores is sane at last: one short of
+  the logical cores, in both derivation
+  tables — no longer a flat 2.
+
+- #475 — Apply hands the bridge back to
+  its unit. The relaunch's systemd test
+  keyed only on the job record's startup
+  field, which a job written by an older
+  bridge (the v0.6.1e shape) does not
+  carry — the apply fell back to a
+  start.sh relaunch and stranded a
+  detached bridge for the health gate to
+  find. A job that names its startup mode
+  has spoken, as before; a job that does
+  not name one now asks the seat itself —
+  navi-bridge.service standing as a user
+  unit (enabled or active) means systemd
+  owns the bridge, and the restart rides
+  the unit. The health gate's unit leg
+  reads the same answer. Non-systemd
+  installs keep their working path.
+
+- #482 — The podcast player keys episodes
+  by slug, not n. The feed's five specials
+  all carry n "special", and the player
+  keyed every identity on n: the refresh
+  re-point landed on the last special,
+  every special's card read as the
+  standing episode, and Play played
+  Building a NetNavi. The player now keys
+  on rowEpKey — the episode's slug when it
+  carries one, else its n — at every
+  touchpoint (find, standing checks,
+  toggles, queue seats, transcript state,
+  the Play door, persistence), the
+  refresh re-point prefers an exact audio
+  match (healing saves made before the
+  fix), and the card sort takes date as
+  the tiebreak under numeric n. Display
+  strings are unchanged. The live hotfix
+  on NeoArcadia is superseded by this
+  source fix.
+
 ## 0.8.4
 
 Release tag: v0.8.4e — Chapter 0.8's fourth
