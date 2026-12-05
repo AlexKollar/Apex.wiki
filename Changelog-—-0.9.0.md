@@ -1,4 +1,106 @@
 # Changelog — 0.9.0
+## 0.9.3
+
+Release tag: v0.9.3e — Live Test
+Three's patch. Live Test Three passed
+its proof: v0.9.2e on the operator's
+live seat answered over the founding
+Mesh ("Answered by Neo-Arcadia"), full
+shell, no freeze — §6.3(5) field-passed.
+The same sitting found two defects in
+the Row Account surface, and this build
+repairs both. Stable stays v0.8.0; this
+is an Edge prerelease.
+
+- The Row Account card paints its
+  answer. The card's state fetch fired
+  with render-on-settle off, so the
+  bridge's answer stood in memory
+  unpainted — "Loading Row Account
+  state…" until an unrelated navigation
+  forced a repaint (the field datum:
+  leave the screen, come back, it's
+  loaded). The load now repaints on
+  settle on the surface that owns the
+  card; a settle landing after the
+  operator navigated away waits in
+  state and paints on return, never
+  yanking the view.
+- The wait is bounded and failure is
+  named. The fetch was bare: no timeout,
+  no retry — a stalled answer held the
+  latch forever and the guard forbade
+  re-asking; a rejected fetch painted
+  the simulated record as if live. The
+  card's load (and its acts) now ride
+  the page's bounded state-fetch
+  pattern: a 10-second abort bound, two
+  bounded retries, then a named failure
+  on the card with a Retry act. The
+  simulated record never dresses as a
+  live answer. The loading state always
+  terminates — answer, named failure,
+  or bounded retry.
+- The sweep. The GitHub state load was
+  the identical twin (fired render-off
+  from the status column, same mock
+  substitution): same treatment, and
+  while its named failure stands the
+  automatic refires stand down instead
+  of thrashing the bridge. Three milder
+  siblings — the Context Weight measure,
+  the Doors tracker settings, the
+  engine state — got the bounded /
+  named / repainted subset (the engine
+  state's malformed-answer latch is
+  closed too). Federation, Guardian,
+  issues/pulse, hardware, Rows Own, the
+  updater poll, notifications and the
+  status poll were audited and stand
+  as checked-and-clean.
+- Every breakout opens the real
+  browser (owner amendment). On the
+  live seat, breakouts from the app
+  never reached the system browser —
+  the Row Account sign-in hop was the
+  instance that surfaced it. Breakouts
+  are now executed by the bridge: a new
+  POST /api/open act opens the seat's
+  OS default browser (xdg-open,
+  webbrowser fallback), http(s)
+  addresses only, the address as a
+  single argument, refusals named. The
+  page asks; it no longer relies on the
+  app window honoring an open.
+- Every breakout reports back. Opened,
+  or a named failure on the surface
+  that asked — never a silent no-op.
+  The sign-in card claims the browser
+  only on the bridge's confirmation; a
+  refused open is named on the card
+  with the address spelled out. The
+  GitHub Roadmap / Discussions / issue
+  shell-webview windows are retired
+  onto the same act; the cross-origin
+  link interceptor and the Wire
+  reader's open-the-original fallback
+  ride it too. Loopback and same-origin
+  navigation stays inside the app; the
+  vault export and the docs pop-outs
+  stay in-app by design.
+- The card is driven now. The hole
+  that shipped the latch was "bridge
+  benched, card never driven" —
+  rowaccount_bench gains the card's
+  first-paint harness section
+  (delayed / hung / rejected+Retry /
+  settle-after-navigating /
+  double-mount), and breakout_bench is
+  new. 484/484 on the candidate and on
+  the shipped zip's own tree; the
+  stamps were all set before
+  packaging — no superseded zip this
+  time.
 ## 0.9.2
 
 Release tag: v0.9.2e — Live Test Two's
