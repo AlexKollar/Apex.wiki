@@ -1,4 +1,109 @@
 # Changelog — 0.9.0
+## 0.9.1
+
+Release tag: v0.9.1e — the Founding Grant,
+made true in the field. Field proof
+§6.3(5) failed on v0.9.0e's first live
+boot: the seed-config pre-answered the
+Mesh switch off, the founding join fired
+once into a not-yet-ready road and was
+never re-driven, the Mesh refusal read
+identically to the standing status line
+(a silent snap-back in effect), and
+presence judged a Mesh seat by its local
+llamafile — a chat sentence was executed
+by the shell. This build repairs each
+defect at its root and rebuilds the
+gates so the field's shape is the test's
+shape. Stable stays v0.8.0; this is an
+Edge prerelease.
+
+- Seed-config factory state. The shipped
+  seed-config and load_config()'s
+  fallback carried mesh "enabled": false
+  as a present value, so the founding
+  pass — which enables the Mesh only
+  where no explicit choice stands —
+  could never fire on a real install.
+  The key now ships absent: absence is
+  the factory state the founding pass
+  reads.
+- The founding join is a standing
+  errand. A retry driver (backoff,
+  failure audits on change, stand-down
+  when every grant fedinet has joined or
+  is gone) replaces the one-shot thread;
+  reachability transitions kick it, and
+  the Federation page carries a
+  retry-the-founding-join act for grant
+  fedinets, with join state (joining /
+  road dark / refused, reason, attempts)
+  presented on the page, the Engine card
+  and the status payload.
+- Presented founding state. While a
+  grant arrangement stands and no local
+  engine exists, the Engine card
+  presents Mesh with the named join
+  state and the join's own words as the
+  detail — never a bare None. The chat
+  gate answers a grant seat's sentence
+  with the pending state while the join
+  stands: a question for Navi is never
+  executed as a shell command.
+- Engine-truth presence. presenceState()
+  and the chat CLI mode consult the
+  engine payload (the status poll now
+  carries a compact engine summary):
+  Mesh with a lender up is here; a dark
+  road names the lender; the
+  llamafile-disconnected banner belongs
+  to the local world only.
+- The switch gate on the source
+  selector. A refused flip returns
+  refusedAt and a structured remedy and
+  renders on the Engine card as a
+  distinct event ("That flip was
+  refused — just now") with the remedy
+  as a working action on the card; the
+  standing state renders separately,
+  labeled. The Federation enable toggle
+  regression-passed untouched.
+- Gateway self-freshness. A gateway
+  holding its own signed roster is
+  fresh by construction — the signer
+  cannot be stale against its own
+  signature (a quiet gateway's no-op
+  publish never re-stamped the member
+  stamp; the defect was armed, it did
+  not fire on the field night).
+  Members' staleness still degrades,
+  named.
+- Gates rebuilt. The founding bench
+  seeds its fresh seat with the
+  seed-config extracted from the
+  release zip byte-for-byte (never an
+  empty dict); against the shipped
+  v0.9.0e artifact it fails exactly one
+  check — the Mesh default. New
+  founding_chain_bench (36/36): the
+  chain over real transport, the
+  dark-at-first-start heal inside one
+  session, adversarial flips, the seed
+  guard, the aged-gateway case.
+  foundingGrantApplied is retired as a
+  gate metric. Regression on the
+  shipped zip's tree: founding_grant
+  83/83, engine_decoupling 37/37,
+  persona_shards 70/70, identity_feed
+  32/32, federation_evaporation 31/31 —
+  289 checks; stamp self-check OK
+  (build 2026-12-04.94, seq 94).
+  Honest label: the chain bench's model
+  leg is a bench double behind a real
+  gateway; the borrow protocol is real.
+  Field proof §6.3(5) re-runs on the
+  Rowhouse 1.1.9 live boot.
+
 ## 0.9.0
 
 Release tag: v0.9.0e — Chapter 0.9, the
