@@ -1,4 +1,98 @@
 # Changelog — 0.10.0
+## 0.10.1
+
+Release tag: v0.10.1e — the
+un-unfucked build. A one-defect patch
+for #518: on the operator's seat the
+v0.10.0e window never opened — Apex
+launched in the browser instead, and
+start.sh exited in silence. The root
+cause was in the Python shell's
+backend loader, not the seat. It
+required a "WebKitGtk" namespace that
+does not exist (the WebKitGTK 6.0 GIR
+namespace is "WebKit"), so the GTK 4
+backend could never load anywhere;
+and it pinned Gtk 4.0 before that
+failure, so on any seat carrying a
+Gtk 4.0 typelib the GTK 3 fallback
+died on the pin — and the fallback's
+error, not the real one, is what the
+refusal reported, prescribing a cure
+(install the pairs) that could not
+cure it. The seat installed the
+complete 6.0 pair and the refusal was
+byte-identical. Stable stays v0.8.0;
+this is an Edge prerelease.
+
+- The loader is rebuilt. It reads the
+  seat's typelib catalogue without
+  require_version — looking never
+  pins a namespace — chooses the
+  first complete pair in preference
+  order (GTK 4 / WebKit 6.0, then
+  GTK 3 / WebKit2 4.1), and requires
+  that pair exactly once. Where the
+  catalogue cannot be enumerated,
+  each pair is probed in an isolated
+  subprocess. A refusal names the
+  seat's real state: which pairs are
+  complete and which exact typelibs
+  are missing, or the chosen pair's
+  real load failure — never a
+  fallback's mask.
+
+- The WebKit 6.0 path is audited
+  against the real API: the namespace
+  itself; script-message-received,
+  which in 6.0 hands the handler the
+  JSC value directly (no
+  get_js_value() wrapper) — the
+  handler takes either shape; and
+  _run_js, which branches on the
+  chosen backend (evaluate_javascript
+  with the 6.0 signature on GTK 4,
+  run_javascript on GTK 3).
+
+- start.sh's window step always
+  speaks. Before the launch it runs
+  the shell's own --verify probe and
+  speaks its verdict: a refusal is
+  echoed to the terminal (the shell's
+  own words) as well as the log, and
+  the browser fallback follows it;
+  the stale-stamp and no-shell paths
+  speak on the terminal too.
+
+- Benches: pyshell 50/50 — the
+  backend decisions B1–B5 (the four
+  #518 seats under a fake gi, plus
+  the chosen-pair-fails case), the
+  6.0 call shapes D11–D13, and the
+  launcher bench R0–R5 (start.sh run
+  whole against a fake seat with an
+  adopted bridge). Full regression
+  756/756 on the candidate and on the
+  extracted artifact; self-check OK
+  (build 2026-12-05.101, seq 101).
+  Honest level: the build sandbox has
+  no PyGObject and no display, so the
+  window opening on the operator's
+  mixed seat is the field proof this
+  patch exists to earn — named as
+  owed in the follow-ups issue, not
+  claimed. #518 closes with this
+  release, its fix shipped and
+  benched.
+
+- The .deb is rebuilt for 0.10.1
+  (Depends offers either backend
+  pair) and staged in the release
+  packet with its publish script,
+  superseding the 0.10.0 packet's
+  staged .deb; the apt publish still
+  rides the Rowhouse 1.2.1 publish.
+
 ## 0.10.0
 
 Release tag: v0.10.0e — the unfucked
