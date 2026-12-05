@@ -1,4 +1,91 @@
 # Changelog — 0.9.0
+## 0.9.6
+
+Release tag: v0.9.6e — the bridge holds
+the mic. On the operator's seat,
+push-to-talk in the standalone window
+produced silent nothing: the window
+reported its mic granted, no
+transcription request ever reached the
+bridge, and no message named the
+failure. The diagnosis was field-proven
+piece by piece (the OS mic records; the
+window holds an active capture stream
+on it; Firefox on the same seat,
+bridge, and voice venv transcribes
+fine) and convicted WebKitGTK's
+MediaRecorder: a zero-byte recording
+from a live stream, swallowed by the
+one silent exit in the page's
+push-to-talk flow. This build routes
+around the convicted component and
+kills the silence. Stable stays
+v0.8.0; this is an Edge prerelease.
+
+- In the standalone window, the bridge
+  holds the mic. Push to talk now sends
+  the bridge start/stop acts
+  (/api/voice/ptt/start|stop); the
+  bridge records the OS default source
+  itself (sounddevice, in her voice
+  venv) and the stop act transcribes
+  the clip through the same
+  faster-whisper path /api/voice/stt
+  uses, answering in its shape — so the
+  page's standing transcript handling
+  serves both roads unchanged. A plain
+  browser keeps the MediaRecorder road,
+  which works there.
+- The recording state machine names
+  every edge: a start while one is
+  running, a stop with none, a device
+  that cannot open ("the bridge could
+  not open a microphone: …"), and the
+  120-second cap (the capture stops
+  there and transcribes what it has,
+  flagged capped) each resolve to a
+  named outcome. Recordings are
+  transient — frames live in memory,
+  are transcribed at stop, and are
+  discarded; nothing is persisted.
+- The silent exit dies. finishPtt's
+  empty-recording return used to leave
+  without a word; it now paints the
+  named failure ("The recording came
+  back empty — the window's recorder
+  produced no audio, so nothing was
+  sent."), and a bridge-side empty
+  recording answers with its own named
+  error the page paints the same way.
+- Benches: 665/665 on the candidate
+  and on the extracted artifact
+  (self-check OK). New: ptt_bridge
+  31/31 — the recorder's state machine
+  driven with sounddevice and the
+  whisper seam faked at module level:
+  the happy path hands the transcriber
+  a real WAV of exactly the captured
+  frames; double-start, stop-with-none,
+  the cap, device-open failure, the
+  empty capture, voice-off, and
+  transience (no file written anywhere
+  in the round) each assert their
+  named outcome. The page harness
+  gains the four ptt scenarios
+  (send_path 186/186): the shell road
+  with MediaRecorder never constructed
+  and start before stop, the named
+  start refusal, the browser road
+  unchanged, the empty recording
+  named. Honest level: real-device
+  recording cannot be proven in the
+  build sandbox — the field proof is
+  the operator's push-to-talk in the
+  standalone window transcribing his
+  voice on the pull, owed and named
+  in the release notes; on it, the
+  November known-issue card retires.
+
 ## 0.9.5
 
 Release tag: v0.9.5e — the four-wall
