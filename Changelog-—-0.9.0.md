@@ -1,4 +1,93 @@
 # Changelog — 0.9.0
+## 0.9.4
+
+Release tag: v0.9.4e — Live Test
+Three's second patch round. The Mesh
+proof held and v0.9.3e repaired the
+card; the same sitting's screen showed
+three more defects — the whole-window
+flicker, the breakout dying on one
+opener's refusal, and Persona Studio's
+bare nav entry. Alex's ruling:
+"Patch both — v0.9.4e," the Studio's
+icon named in the same minute. Stable
+stays v0.8.0; this is an Edge
+prerelease.
+
+- The flicker is closed at its four
+  roots. The view entrance animation
+  replayed over the whole window on
+  every render and every message
+  re-ran its fade; the entrance now
+  plays only on a genuine view/tab
+  change, and a message's fade only on
+  its first appearance. The status
+  column and the presence bar rebuilt
+  by innerHTML on every poll answer;
+  both now paint on change — an
+  identical answer writes nothing, and
+  the avatar, equalizer and pulse dot
+  live on standing nodes. The Guardian
+  (3s) and Doors (60s) ticks render
+  only when their answer moved. A
+  background render no longer drags
+  the chat to its foot: the scroll
+  offset survives unless the operator
+  stood at the foot or the paint is
+  their own send. Potato mode and
+  prefers-reduced-motion now zero the
+  entrance too.
+- The breakout senses the seat's
+  browser (owner sharpening: "it
+  should sense it on every other OS by
+  default"). v0.9.3e's act treated
+  xdg-open's non-zero exit as terminal;
+  on the live seat — Firefox installed
+  and running, no default configured —
+  the sign-in open died at exit 3. The
+  act is now a sensing-first chain: it
+  asks the seat's own association
+  layer what the default browser IS
+  (Linux: xdg-settings + the mimeapps
+  associations; macOS/Windows: the
+  platform road) and opens with that
+  browser explicitly when one is
+  registered; otherwise it falls
+  through xdg-open, webbrowser, and
+  directly detected binaries, the
+  address always one argv element.
+  Every attempt is recorded; the
+  terminal failure names what was
+  tried (and the old string's doubled
+  period is fixed at the source).
+- Persona Studio holds its icon. The
+  break was at the nav entry, not the
+  header: the Studio shipped with no
+  entry in the nav's icon map and no
+  renderer special case, so its
+  sidebar button composed around an
+  empty svg — a bare indent among
+  glyph'd siblings — while the header
+  mark (the split-mask WebP) was wired
+  and probed sound all along. The nav
+  entry now carries the artwork's
+  two-non-matching-halves in the nav's
+  durable stroke form, and a
+  completeness sweep over every nav
+  entry stands in the bench.
+- The benches decide by painting.
+  flicker-poll / flicker-entrance /
+  flicker-scroll / flicker-guardian
+  prove the paint discipline against
+  instrumented DOM writes; breakout
+  is rebuilt for the chain (63/63,
+  sensing sections included);
+  studio-nav paints the expanded
+  group and the rebuild. 530/530 on
+  the candidate and on the shipped
+  zip's own tree; the stamps were all
+  set before packaging — no
+  superseded zip this time either.
 ## 0.9.3
 
 Release tag: v0.9.3e — Live Test
