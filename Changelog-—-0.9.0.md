@@ -1,4 +1,111 @@
 # Changelog — 0.9.0
+## 0.9.5
+
+Release tag: v0.9.5e — the four-wall
+window round. Every new-window road in
+the shell was dead, and the operator's
+own terminal work named all four walls:
+the framework's unhandled Deny, the
+missing ACL grant, the bridge's
+boot-time environment, and the page's
+discarded refusals. Alex's ruling:
+"Patch it all — v0.9.5e." Stable stays
+v0.8.0; this is an Edge prerelease.
+
+- The invoke door is granted. The
+  dashboard (http://localhost:8675) is
+  a remote origin to Tauri v2; with no
+  app manifest in build.rs the allow-*
+  permissions were never generated, and
+  with no capability the IPC refused
+  every invoke — "Command <name> not
+  allowed by ACL" — so the Docs
+  pop-out, its dock poll, the GitHub
+  windows and the external hand-off
+  never reached their sound handlers.
+  build.rs now declares the manifest
+  over the five window commands, and
+  one capability (dashboard-windows,
+  inlined in tauri.conf.json so the
+  launcher's source stamp covers it)
+  grants exactly those five, to
+  exactly that origin, for the main
+  and docs windows. In the same item,
+  the page's seven invoke catches —
+  which discarded every rejection and
+  painted "did not answer," the reason
+  the field could never name this —
+  now keep the shell's own words; the
+  blocked card and the refusal toast
+  name the refusal.
+- The new-window floor is laid. The
+  main window is built in code from
+  its config (create:false in the
+  config; identity unchanged) with an
+  on_new_window handler: http(s) goes
+  to the OS browser and the request is
+  denied in-shell; every other scheme
+  is denied outright. The bridge act
+  remains the deliberate road for
+  OAuth-class flows; the handler is
+  the floor for everything else.
+- The bridge breathes session air at
+  open time. Started at boot under
+  linger, the bridge's environment
+  held only XDG_RUNTIME_DIR, so every
+  opener the sensing-first chain
+  launched exited 1. browser_open now
+  composes the launch environment per
+  open — its own env, then the user
+  manager's show-environment, then
+  gaps filled from the shell process's
+  /proc environ — for DISPLAY,
+  WAYLAND_DISPLAY, XDG_RUNTIME_DIR and
+  DBUS_SESSION_BUS_ADDRESS. The merge
+  rides the launch only; the bridge's
+  own environment is never mutated,
+  and a seat with no source launches
+  exactly as before, named failure
+  and all.
+- The vault export takes the
+  deliberate road. In the shell it
+  died on the Deny (window.open of
+  /api/vault/export); it now fetches
+  the export and hands the bytes to
+  the bridge's downloads act, naming
+  where the .zip landed, with a named
+  failure and the manual address
+  spelled out. Browser mode is
+  unchanged.
+- Benches: 605/605 on the candidate
+  and on the extracted artifact
+  (self-check OK). New: shell_acl
+  22/22 — the real tauri-build over
+  the candidate's own build.rs and
+  config; the compiled manifests carry
+  the five permissions, and a
+  one-letter mutation of a permission
+  name fails the build with the
+  validator naming the typo; the
+  new-window decision compiles
+  verbatim from main.rs over its
+  scheme table; the stamp contract
+  covers the changed files.
+  env_import 18/18, incl. the field
+  case variable-for-variable and a
+  live /proc donor read. The page
+  harness gains the docs-ACL and
+  vault-export scenarios (157/157);
+  breakout 64/64. Honest level: the
+  shell binary is not linked or
+  clicked in the sandbox (WebKitGTK
+  dev libraries blocked by a pinned
+  system library) — the grant is
+  proven as compiled through Tauri's
+  own machinery; the click-through
+  is the operator's field proof on
+  the pull, owed and named in the
+  release notes.
 ## 0.9.4
 
 Release tag: v0.9.4e — Live Test
