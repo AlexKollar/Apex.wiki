@@ -1,4 +1,139 @@
 # Changelog — 0.10.0
+## 0.10.5
+
+Release tag: v0.10.5e — by their
+right names. Five items, frozen
+scope, one thread: things on the
+seat get called by the names they
+actually have. Stable stays
+v0.8.0; this is an Edge
+prerelease.
+
+- The Siwis migration fires
+  through the real serving path
+  (#537). v0.10.4e's migration
+  read only the nested voice
+  shape — the one every build's
+  writer produces — and on the
+  operator's seat it did not
+  fire. Reconstructed through the
+  page's own road (fixture config
+  → load_config → voice_status):
+  the flat API shape (a voice.json
+  restored verbatim, a hand
+  plant) was invisible to the old
+  reader, which also lost the
+  seat's stored rate and pitch;
+  a bare-string voice section or
+  tts crashed the old reader
+  outright. The reader now
+  normalizes every shape before
+  judging, the chosen mark is
+  honored in every shape, and
+  the migration is persisted at
+  first start — the file itself
+  converges, so backups and sync
+  converge with it. The
+  two-trees half: a starting
+  bridge's takeover claim was
+  written only into its own
+  tree's pid file, which an
+  incumbent running from the
+  other tree never reads; the
+  claim now lands in the
+  incumbent's own tree too.
+  Named remainders stand in the
+  release notes (a still-running
+  old supervisor; a voice chosen
+  under 0.10.4e stands; a launch
+  that never happens).
+- The PTT recorder runs under
+  the voice venv's Python
+  (#512). The shell looked only
+  beside itself; the .deb's tree
+  carries no venv, so the
+  recorder ran under the system
+  Python — no sounddevice —
+  while the seat's healthy venv
+  sat unconsulted in the
+  per-user tree. The resolution
+  now searches both trees and
+  probes each candidate by
+  execution. The import failure
+  has its own exit code (6), and
+  the banner composes its remedy
+  from the detected condition:
+  no venv on the seat (install),
+  or a venv whose Python cannot
+  import the package (the venv
+  is the broken part). The
+  bridge-side twin message names
+  its condition the same way.
+  Also in: capture stats logged
+  BEFORE transcription, and the
+  bridge recorder's stream close
+  runs outside the lock under a
+  watchdog — a hanging PortAudio
+  stop is abandoned in words,
+  never a wedge. The bench's
+  fake device learned to HANG:
+  the same stop takes 60 s
+  against the old bridge and
+  answers in the watchdog's span
+  here.
+- A Row Account misconfiguration
+  is named at home (#538). The
+  house app's client id — a
+  public PKCE identifier — ships
+  as the expected default. A
+  seat configured for a different
+  application (the field case:
+  the Rockport app's id) is
+  named on the sign-in card
+  before any browser opens,
+  sign-in refuses to start under
+  the mismatch before any
+  passport-office traffic, and a
+  settings save cannot move the
+  id silently — it refuses by
+  name unless the operator
+  confirms deliberately. GitHub
+  sign-in and the local login
+  are untouched.
+- Her shipped voice defaults are
+  Siwis at Speed 1.15×, Pitch
+  1.05× (the operator's ruling).
+  Bridge defaults and the page's
+  fallback configs agree.
+  Defaults only — a stored value
+  always outranks them and is
+  never migrated.
+- The warning family speaks the
+  Row palette. The default
+  theme's warning tones are now
+  amber #FFB454 and danger
+  #E05C6B, and every raw warning
+  hex in the page (200+ call
+  sites) speaks through the
+  theme variables — no raw
+  yellow text anywhere in the
+  warning family. A palette
+  assertion benches it over the
+  shipped page.
+
+Gates: full regression 846/846
+on the candidate and on the
+shipped zip's own tree; install
+self-check OK (build
+2026-12-06.105, seq 105); the
+.deb gates (mode audit A1–A10,
+clean-root stamp verdict,
+bare-root overwrite verdict)
+green. Every new item gate ran
+red against v0.10.4e first.
+#537, #512 and #538 close with
+this release.
+
 ## 0.10.4
 
 Release tag: v0.10.4e — the last
