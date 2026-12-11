@@ -1,3 +1,11 @@
+## navi-terminal 1.2.4 — the modal half of #622
+
+- **The menu crash was never the store.** 1.2.3's null-messages fix was real, but it was not this crash — Alex's seat traceback (2026-12-11) names it: the 8-second status poll's mode-tag paint (`_probe_and_apply` → `_sync_mode_tag` → `query_one("#modetag")`) raised **NoMatches** whenever a modal stood open, because the app's queries reach only the top screen and `#modetag` stands on the main screen. The failed poll worker ended the program (exit 0, "Standing down") — at the chat selector, at the rename screen, at any pushed screen. The rail and presence paints already stood down while a modal stands; the mode tag never got the guard.
+- **The whole cosmetic class is screen-safe now.** The mode tag stands down like its siblings; every background-reachable paint (thread blocks, presence, key bar, refusal rail, brain rows, the busy input, the resize layout) asks through a NoMatches-tolerant query and skips quietly when its node does not stand on the reachable screen; and both timer watches — the status poll and the link watch — run **fault-contained**: a faulting cycle is counted and its error kept, the watch degrades, the program lives. When a node IS present, every paint is byte-identical to 1.2.3.
+- **A new permanent gate** (TERMINAL-MODAL) holds the chat menu and the rename screen open across poll ticks and forces a fault in each watch — the app must survive all of it. Against the 1.2.3 payload the gate dies under the modal, as the seat did.
+- Ships with **navi-core 1.0.28** (the terminal pin moves to 1.2.4; every other pin stands), published in the same flip per #623, so a seat upgrades both with zero removals.
+
+Bench: selftest PASS; TERMINAL-MODAL 20/20 (new); TERMINAL-MENU 55/55; TERMINAL-LINK 27/27; TERMINAL-TUI 41/41; TERMINAL-SLASH 16/16; TERMINAL-PLAIN 45/46 (the one failure is the pre-existing fixture/clock artifact, proven identical on the 1.2.3 control).
 # Changelog — navi-terminal
 
 ## navi-terminal 1.2.3 — Chat Declutter & Presence Restoration
